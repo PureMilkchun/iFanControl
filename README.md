@@ -1,151 +1,119 @@
 <p align="center">
-  <img src="icon.png" width="128" height="128" alt="iFanControl Icon">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/brand-white.png">
+    <img src="docs/readme/brand-ink.png" width="420" alt="iFanControl · App 图标与品牌字标">
+  </picture>
 </p>
 
-<h1 align="center">iFanControl</h1>
+<h1 align="center">风扇控制，就在菜单栏。</h1>
 
-<p align="center">
-  Apple Silicon 带风扇 Mac 的菜单栏风扇控制工具
-</p>
-
-<p align="center">
-  A menu bar fan control utility for Apple Silicon Macs with built-in fans
-</p>
+<p align="center">看温度、调转速，让 Mac 按你的习惯散热。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-26.0+-black" alt="Platform">
-  <img src="https://img.shields.io/badge/Apple%20Silicon-M%20Series-black" alt="Architecture">
-  <img src="https://img.shields.io/badge/license-MIT-black" alt="License">
+  <strong>Apple Silicon</strong> &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; 免费使用
 </p>
+
+<p align="center">
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>下载 PKG</strong></a> &nbsp; / &nbsp;
+  <a href="https://ifancontrol.puremilkchun.top">官网</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">更新说明</a> &nbsp; / &nbsp;
+  <a href="README_EN.md">English</a>
+</p>
+
+<p align="center"><sub>当前正式版 <strong>3.0.4 · Build 95</strong>　｜　<a href="LICENSE">代码 MIT</a> · <a href="BRAND_ASSETS.md">品牌美术与 App 图标保留权利</a></sub></p>
 
 ---
 
-## 项目简介
+iFanControl 是一款面向带风扇 Apple Silicon Mac 的原生菜单栏应用。自动模式跟随温度曲线，手动模式固定目标转速；温度、RPM 和功率信息抬眼就能看到。
 
-当前正式版为 **3.0.1 / build74**：[完整更新说明](https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.1)。以 Beta73 为功能基线，更新品牌字标、关于页及启动状态窗口的排版，沿用现有风扇控制策略。
+## 从菜单栏开始
 
-iFanControl 是一个面向 Apple Silicon Mac 的原生菜单栏应用，提供实时温度与转速查看、自动/手动风扇控制、5 点风扇曲线、应用内更新，以及面向带风扇 M 系列设备的更稳健传感器探测。
+切到手动模式，菜单保持展开，直接拖动滑块即可调速。支持连续调节和按档位调节，松手保存后显示绿色勾。自动模式下，灰色滑块随实际转速变化，不能手动拖动。
 
-当前仓库只保留源码、安装脚本和必要资源。历史发布包不再提交到仓库，统一通过 GitHub Releases 和官网分发。
+<p align="center">
+  <img src="docs/development/website-3.0.4-image-refresh/menu-3.0.4-zh.webp" width="336" alt="3.0.4 主菜单：手动转速滑块、档位复选框、绿色保存确认和反馈入口">
+</p>
 
-English readers can use [README_EN.md](README_EN.md).
+## 让转速跟随习惯
 
-## 当前能力
+拖动五个控制点，或直接输入数值。三套预设随时切换、支持重命名；坐标方向也可以按自己的习惯调整。
 
-- 菜单栏显示当前温度、风扇转速和控制模式
-- 自动模式：根据 5 点风扇曲线调速
-- 手动模式：固定目标 RPM
-- 曲线编辑器支持 Y 轴正向 / 反向显示，方便按不同习惯编辑 RPM 曲线
-- 安全兜底转速：高温时只托底，不压低用户更高转速
-- 温度源选择：默认选择最热传感器，也支持 CPU / GPU 分别计算平均温度或手动指定传感器
-- 应用内更新：支持手动检查，也支持后台自动检查
-- 关于窗口：整合版本号、检查更新、自动检查更新、GitHub 和重启入口
-- 匿名统计用户量：按固定间隔上报，可在关于/帮助中关闭
-- 开机自启动
-- 安装诊断与一键卸载脚本
+<p align="center">
+  <img src="docs/readme/curve-zh.webp" width="800" alt="五点风扇曲线编辑器，包含三套预设、数值编辑和坐标方向切换">
+</p>
 
-## 适用范围
+- **信息按需显示**：完整、简洁、迷你三种菜单栏样式，自选温度、转速、模式与功率。功率使用设备提供的 DC In 总输入读数，为估算值，视设备支持。
+- **选择温度源**：默认跟随最热传感器，也支持 CPU / GPU 平均温度或指定传感器。
+- **高温有兜底**：临界高温时保留最低安全转速，曲线要求的更高转速仍然生效；必要遥测异常时提示并兜底或交还系统。
+- **日常使用**：开机自启动、应用内更新、中英文界面，以及菜单内的开发者反馈入口。
 
-- macOS 26 及以上
-- 带风扇的 Apple Silicon Mac
-- 开发者仅有一台 Mac mini M4，已稳定运行数月；其他机型理论上可用，实际需试用确认
+<details>
+<summary>查看更多界面：信息栏设置与安全兜底</summary>
 
-说明：无风扇设备不会获得有效的风扇控制能力。温度源列表展示的是系统实际暴露的热传感器，不一定与 CPU / GPU 核心数量一一对应。
+### 信息栏设置
 
-## 安装
+<p align="center">
+  <img src="docs/readme/display-zh.webp" width="680" alt="信息栏展示设置，包含迷你样式预览和上下行内容选择">
+</p>
 
-从 [GitHub Releases](https://github.com/PureMilkchun/iFanControl/releases) 或[官网](https://ifancontrol.puremilkchun.top)下载 PKG。
+### 安全兜底转速
 
-1. 先从菜单栏退出 iFanControl，再双击安装包。
-2. 按系统安装向导操作，现有设置会保留。
-3. 完成后从“应用程序”打开 iFanControl；若系统阻止打开，前往“系统设置 → 隐私与安全性”，点“仍要打开”，再确认“打开”。
+<p align="center">
+  <img src="docs/development/website-3.0.4-image-refresh/safety-3.0.4-zh.webp" width="680" alt="安全兜底转速设置，示例为 3500 RPM；临界温度下保留曲线要求的更高转速">
+</p>
 
-2.9.8 及更早版本先通过原有应用内更新升级到 2.9.9，再通过 PKG 更新到后续版本。[旧版升级包](https://ifan-59w.pages.dev/iFanControl-legacy-2.9.9.zip)长期保留；若手动使用它，请解压后把 `install.sh` 拖入终端并按回车。
+截图中的读数和设置为演示数据；可用传感器、转速范围及功率读数取决于设备。
 
-## Support & Logs / 反馈与日志
+</details>
 
-### English
+## 下载与安装
 
-- Support email: `puremilkchun@foxmail.com`
-- Open `About / Help...` from the app menu, then use:
-  - `Export Diagnostics`
-  - `Open Log Folder`
-  - `Contact Support`
-- Exported diagnostics package: `~/Desktop/iFanControl-Diagnostics-*.zip`
-- Manual log path (advanced): `~/Library/Logs/iFanControl/ifancontrol.log`
+从 [GitHub Releases](https://github.com/PureMilkchun/iFanControl/releases/latest) 或[官网](https://ifancontrol.puremilkchun.top)下载 PKG，无订阅或内购。
 
-### 中文
+1. 如已在运行，先从菜单栏退出 iFanControl，再打开安装包。
+2. 按 macOS 安装向导操作，现有设置会保留。
+3. 安装完成后，从「应用程序」打开 iFanControl。若系统阻止打开，可在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
-- 支持邮箱：`puremilkchun@foxmail.com`
-- 在应用菜单打开 `关于/帮助...` 后使用：
-  - `导出诊断包`
-  - `打开日志目录`
-  - `联系支持`
-- 导出的诊断包位置：`~/Desktop/iFanControl-Diagnostics-*.zip`
-- 日志原始路径（高级排查）：`~/Library/Logs/iFanControl/ifancontrol.log`
+**适用设备：macOS 15+，带风扇的 Apple Silicon Mac。** 开发者在 Mac mini M4 上长期日常使用；其他机型需在实际设备上确认兼容性。无风扇 Mac（如 MacBook Air）不具备风扇控制能力。macOS 15 为安装门槛，不代表所有机型与系统组合都已完成实机验证。
 
-## 使用说明
+<details>
+<summary>从 2.9.8 或更早版本升级</summary>
 
-1. 打开 `/Applications/iFanControl.app`
-2. 应用会驻留在菜单栏
-3. 在菜单中切换自动/手动模式、编辑曲线、调整安全兜底转速
-4. 在 `关于 iFanControl...` 中查看版本、检查更新、设置自动检查更新或跳转 GitHub
+先通过旧版应用内更新升到 **2.9.9**，再通过 PKG 更新到当前版本。[旧版升级包](https://ifan-59w.pages.dev/iFanControl-legacy-2.9.9.zip)长期保留。手动使用时，解压后把 `install.sh` 拖入终端并执行。旧更新通道停留在 2.9.9，不会直接提供后续版本。
 
-## 隐私与统计
+</details>
 
-iFanControl 会默认发送定期的匿名用户量统计数据，用于改进产品体验与稳定性。内容仅包含随机匿名 ID、版本号和 build；不会发送姓名、邮箱、序列号、设备名称或风扇/温度数据。你可以在 `关于/帮助 -> 简介` 中关闭“匿名统计用户量”。
+## 隐私
 
-## 仓库结构
+匿名用户量统计默认开启，可在「关于/帮助 → 简介」中关闭。应用发送随机匿名 ID、版本、Build，以及心跳事件类型和时间，用于统计活跃情况；请求内容不包含姓名、邮箱、序列号、设备名称、温度或风扇读数。
 
-```text
-.
-├── Package.swift
-├── Sources/
-│   ├── FanCurveEditor/
-│   └── MacFanControl/
-├── packaging/app/         # 提交的 App 元数据
-├── packaging/pkg/         # PKG 构建和回归测试
-├── scripts/               # App 构建、发布源码校验
-├── docs/development/      # 研发记录和原生界面证据
-├── install.sh
-├── diagnose.sh
-├── uninstall.sh
-├── Install.command
-├── 安装说明.html
-└── icon.png
-```
+诊断包由你主动导出并自行决定是否发送，与匿名统计分开。
 
-## 开发
+## 反馈与排查
 
-本项目使用 Swift Package Manager：
+可使用菜单中的「告诉开发者」，或提交 [GitHub Issue](https://github.com/PureMilkchun/iFanControl/issues)。支持邮箱：[puremilkchun@foxmail.com](mailto:puremilkchun@foxmail.com)。
+
+遇到问题时，在「关于/帮助」中选择「导出诊断包」或「打开日志目录」，并说明 Mac 型号、macOS 版本和复现步骤。
+
+- 诊断包：`~/Desktop/iFanControl-Diagnostics-*.zip`
+- 日志：`~/Library/Logs/iFanControl/ifancontrol.log`
+
+## 从源码构建
+
+在 macOS 上安装 Xcode Command Line Tools 和 Swift 工具链后运行：
 
 ```bash
+git clone https://github.com/PureMilkchun/iFanControl.git
+cd iFanControl
 python3 scripts/build_app.py
 ```
 
-生成的 App 位于 `build/iFanControl.app`，构建不会启动或安装它。构建workflow已停用，只保留手动入口，Git推送不会自动构建或发布。历史保存、版本标签和回退方法见 [Git约定](CONTRIBUTING.md)。
+脚本使用本机 macOS SDK 和原生构建引擎，生成 `build/iFanControl.app`，不会启动或安装应用。打包与回归工具位于 [packaging/pkg](packaging/pkg/README.md)；Git 和发布约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 更新机制
+卸载可运行仓库中的 `./uninstall.sh`。
 
-- 手动检查：`关于 iFanControl... -> 检查更新`
-- 自动检查：启动后延迟检查；启用时直接读取更新线路，不设置24小时节流
-- 2.9.9 起：独立的 `update-manifest-pkg.json` 通道，直接下载并校验 PKG，打开系统安装器后退出 App
-- 旧版通道：`update-manifest.json` 永久停在 2.9.9，提供兼容 ZIP；不会向旧版推送后续版本
-- 更新失败时：会直接引导到 GitHub Releases 手动下载
+## 代码与品牌授权
 
-## 卸载
+**源代码使用 [MIT 许可证](LICENSE)。App 图标、品牌标志、定制字标及品牌美术素材不开源，不包含在 MIT 授权中。** 这些素材在仓库与 README 中的展示不代表授予复用、修改或再分发许可。公开分发衍生应用前，请替换品牌素材或取得维护者授权。具体范围见 [品牌与美术素材声明](BRAND_ASSETS.md)。
 
-```bash
-./uninstall.sh
-```
-
-如果脚本来自下载的 ZIP，推荐像安装一样将 `uninstall.sh` 拖入终端执行；不要依赖双击 `.command` 文件。
-
-## 致谢
-
-- [kentsmc](https://github.com/exelban/kentsmc)
-- [Stats](https://github.com/exelban/stats)
-
-## 许可证
-
-[MIT](LICENSE)
+感谢 [kentsmc](https://github.com/exelban/kentsmc) 与 [Stats](https://github.com/exelban/stats)。第三方代码、字体及其他素材仍遵循各自的许可证。

@@ -1,118 +1,119 @@
 <p align="center">
-  <img src="icon.png" width="128" height="128" alt="iFanControl Icon">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/brand-white.png">
+    <img src="docs/readme/brand-ink.png" width="420" alt="iFanControl · App icon and wordmark">
+  </picture>
 </p>
 
-<h1 align="center">iFanControl</h1>
+<h1 align="center">Fan control. In your menu bar.</h1>
+
+<p align="center">Watch temperatures. Set fan speed. Make your Mac fit your routine.</p>
 
 <p align="center">
-  A menu bar fan control utility for Apple Silicon Macs with built-in fans
+  <strong>Apple Silicon</strong> &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; Free to use
 </p>
+
+<p align="center">
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>Download PKG</strong></a> &nbsp; / &nbsp;
+  <a href="https://ifancontrol.puremilkchun.top">Website</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">Release notes</a> &nbsp; / &nbsp;
+  <a href="README.md">中文</a>
+</p>
+
+<p align="center"><sub>Stable <strong>3.0.4 · Build 95</strong>　｜　<a href="LICENSE">MIT code</a> · <a href="BRAND_ASSETS.md">Brand artwork and App icon: all rights reserved</a></sub></p>
 
 ---
 
-## Overview
+iFanControl is a native menu bar app for fan-equipped Apple Silicon Macs. Auto follows your temperature curve; Manual holds a target RPM. Temperature, fan speed and power readings stay in sight.
 
-Current stable release: **3.0.1 / build74**. See the [full release notes](https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.1). Promoted from Beta73 with new wordmarks and refined About and startup layouts; the existing fan control strategy is preserved.
+## Start in the menu bar
 
-iFanControl is a native macOS menu bar app for Apple Silicon Macs with controllable fans. It provides real-time temperature and RPM monitoring, automatic and manual fan control, a 5-point curve editor, in-app updates, and more robust temperature-sensor detection for supported M-series machines.
+Switch to Manual and the menu stays open. Drag the slider continuously or in steps; a green check confirms the target was saved when you release it. In Auto, the grey slider follows actual RPM and cannot be dragged.
 
-This repository now keeps only source code, scripts, and essential resources. Release archives are distributed through GitHub Releases and the official website instead of being committed into the repo.
+<p align="center">
+  <img src="docs/development/website-3.0.4-image-refresh/menu-3.0.4-en.webp" width="336" alt="3.0.4 menu with a manual RPM slider, Use steps checkbox, green save confirmation and feedback entry">
+</p>
 
-## Features
+## Fan speed that follows your routine
 
-- Menu bar display for current temperature, RPM, and control mode
-- Automatic mode based on a 5-point fan curve
-- Manual mode with a fixed RPM target
-- Fan curve editor with normal/reversed Y-axis display options
-- Safety floor RPM at critical temperature without overriding higher user RPM
-- Temperature source selection with automatic hottest-sensor mode by default, plus separate CPU/GPU average-temperature and manual sensor modes
-- In-app updates with manual and scheduled checks
-- Unified “About iFanControl” window with version, update controls, GitHub, and restart
-- Anonymous user-count stats sent at a fixed interval, configurable in About / Help
-- Launch at login
-- Install diagnostics and uninstall scripts
+Drag five control points or enter exact values. Switch between three presets, rename them, and choose the axis direction that works for you.
 
-## Supported Scope
+<p align="center">
+  <img src="docs/readme/curve-en.webp" width="800" alt="Five-point fan curve editor with three presets, numeric editing and axis direction controls">
+</p>
 
-- macOS 26 or later
-- Apple Silicon Macs with built-in fans
-- The developer only has a Mac mini M4, used reliably for months. Other models may work in theory but require an actual trial.
+- **Choose what you see.** Full, Compact and Mini menu bar layouts, with temperature, RPM, mode and power. Power uses the device's DC In input reading; it is an estimate and depends on hardware support.
+- **Pick a temperature source.** Follow the hottest sensor by default, use CPU / GPU averages, or select a specific sensor.
+- **A floor at critical heat.** Maintain a minimum safety speed while retaining higher speeds requested by your curve. If essential readings fail, the app reports it and falls back or returns control to macOS.
+- **Built for daily use.** Launch at login, in-app updates, Chinese and English interfaces, and a feedback entry right in the menu.
 
-Note: fanless devices will not expose controllable fan hardware. Temperature sources shown in the UI are thermal sensors exposed by the system and do not necessarily map one-to-one to CPU or GPU core counts.
+<details>
+<summary>More interfaces: menu bar settings and Safety Floor</summary>
 
-## Installation
+### Menu bar settings
 
-Download the PKG from [GitHub Releases](https://github.com/PureMilkchun/iFanControl/releases) or the [official website](https://ifancontrol.puremilkchun.top).
+<p align="center">
+  <img src="docs/readme/display-en.webp" width="680" alt="Display settings with a Mini preview and top and bottom line choices">
+</p>
 
-1. Quit iFanControl from the menu bar, then double-click the installer.
+### Safety Floor RPM
+
+<p align="center">
+  <img src="docs/development/website-3.0.4-image-refresh/safety-3.0.4-en.webp" width="680" alt="Safety Floor RPM set to an example 3500 RPM, retaining higher speeds requested by the curve at critical heat">
+</p>
+
+Readings and settings in screenshots are examples. Available sensors, RPM ranges and power readings depend on your Mac.
+
+</details>
+
+## Download and install
+
+Download the PKG from [GitHub Releases](https://github.com/PureMilkchun/iFanControl/releases/latest) or the [website](https://ifancontrol.puremilkchun.top). No subscriptions or in-app purchases.
+
+1. If iFanControl is running, quit it from the menu bar before opening the installer.
 2. Follow the macOS installation steps. Existing settings are preserved.
-3. Open iFanControl from Applications. If macOS blocks it, go to System Settings → Privacy & Security, click Open Anyway, then confirm Open.
+3. Open iFanControl from Applications after installation. If macOS blocks it, select Open Anyway in System Settings → Privacy & Security.
 
-Versions 2.9.8 and earlier first update to 2.9.9 through the existing ZIP updater, then use PKG updates for later versions. The [legacy upgrade archive](https://ifan-59w.pages.dev/iFanControl-legacy-2.9.9.zip) remains available. For manual use, unzip it, drag `install.sh` into Terminal, and press Return.
+**Requires macOS 15+ and an Apple Silicon Mac with fans.** The developer uses it daily on a Mac mini M4; other models need testing on your device. Fanless Macs, such as MacBook Air, have no fans to control. macOS 15 is the installation minimum, not a claim that every Mac and OS combination has been tested.
 
-## Usage
+<details>
+<summary>Upgrading from 2.9.8 or earlier</summary>
 
-1. Open `/Applications/iFanControl.app`
-2. The app lives in the menu bar
-3. Use the menu to switch auto/manual mode, edit the fan curve, and adjust the safety floor RPM
-4. Open `About iFanControl...` to view version info, check for updates, toggle automatic update checks, toggle anonymous stats, restart the app, or open GitHub
+First update to **2.9.9** through the legacy in-app updater, then use the PKG to update further. The [legacy upgrade archive](https://ifan-59w.pages.dev/iFanControl-legacy-2.9.9.zip) remains available. For manual use, unzip it and drag `install.sh` into Terminal to run it. The legacy update channel stays at 2.9.9 and does not offer later releases directly.
 
-## Privacy & Stats
+</details>
 
-iFanControl sends periodic anonymous user-count stats by default to improve product quality and stability. It only includes a random anonymous ID, version, and build; it does not send your name, email, serial number, device name, fan readings, or temperature readings. You can disable this in `About / Help -> Overview` by turning off “Anonymous user-count stats”.
+## Privacy
 
-## Repository Layout
+Anonymous user-count stats are enabled by default and can be disabled in About / Help → Overview. The app sends a random anonymous ID, version, Build, and heartbeat event types and times to measure activity. Request payloads do not include your name, email, serial number, device name, temperature readings or fan readings.
 
-```text
-.
-├── Package.swift
-├── Sources/
-│   ├── FanCurveEditor/
-│   └── MacFanControl/
-├── packaging/app/          # Tracked App metadata
-├── packaging/pkg/          # Installer and regressions
-├── scripts/                # Build and provenance helpers
-├── install.sh
-├── diagnose.sh
-├── uninstall.sh
-├── Install.command
-├── 安装说明.html
-└── icon.png
-```
+Diagnostics are exported at your request. You decide whether to share them; they are separate from anonymous stats.
 
-## Development
+## Feedback and troubleshooting
+
+Use Talk to Dev in the menu or open a [GitHub Issue](https://github.com/PureMilkchun/iFanControl/issues). Support: [puremilkchun@foxmail.com](mailto:puremilkchun@foxmail.com).
+
+In About / Help, select Export Diagnostics or Open Log Folder. Include your Mac model, macOS version and steps to reproduce the issue.
+
+- Diagnostics: `~/Desktop/iFanControl-Diagnostics-*.zip`
+- Logs: `~/Library/Logs/iFanControl/ifancontrol.log`
+
+## Build from source
+
+On macOS, install Xcode Command Line Tools and a Swift toolchain, then run:
 
 ```bash
+git clone https://github.com/PureMilkchun/iFanControl.git
+cd iFanControl
 python3 scripts/build_app.py
 ```
 
-The build workflow is disabled and keeps a manual-only trigger. Git pushes do not build or deploy the app.
+The script uses your local macOS SDK and the native build engine to create `build/iFanControl.app`. It does not launch or install the app. See [packaging/pkg](packaging/pkg/README.md) for packaging and regression tools, and [CONTRIBUTING.md](CONTRIBUTING.md) for Git and release conventions.
 
-## Update Flow
+To uninstall, run `./uninstall.sh` from this repository.
 
-- Manual check: `About iFanControl... -> Check for Updates`
-- Automatic check: delayed on launch; when enabled, it fetches the manifest directly so new releases are not missed
-- From 2.9.9: the separate `update-manifest-pkg.json` channel downloads and verifies PKG, opens macOS Installer, then quits the app
-- Legacy channel: `update-manifest.json` remains frozen at 2.9.9 with a compatible ZIP and never offers later releases
-- Failure fallback: open GitHub Releases for manual download
+## Code and brand licensing
 
-## Uninstall
+**Source code is licensed under [MIT](LICENSE). The App icon, brand marks, custom wordmarks and brand artwork are not open source and are excluded from the MIT grant.** Displaying them in this repository or README does not grant permission to reuse, modify or redistribute them. Replace these assets or obtain the maintainer's permission before distributing a derivative app. See the [Brand and artwork notice](BRAND_ASSETS.md) for scope.
 
-```bash
-./uninstall.sh
-```
-
-If the script came from a downloaded ZIP, drag `uninstall.sh` into Terminal and run it there; do not rely on double-clicking `.command` files.
-
-## Credits
-
-- [kentsmc](https://github.com/exelban/kentsmc)
-- [Stats](https://github.com/exelban/stats)
-
-## License
-
-[MIT](LICENSE)
-
-## Git and release provenance
-
-Run `python3 scripts/build_app.py` to assemble an ad-hoc signed `build/iFanControl.app` from tracked source, `packaging/app/Info.plist`, and `icon.png`. It does not launch or install the application. See [development and release conventions](CONTRIBUTING.md) for history, rollback branches, immutable Beta tags, and package/source provenance.
+Thanks to [kentsmc](https://github.com/exelban/kentsmc) and [Stats](https://github.com/exelban/stats). Third-party code, fonts and other materials retain their respective licenses.

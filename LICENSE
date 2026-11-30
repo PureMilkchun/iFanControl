@@ -22,6 +22,16 @@ SOFTWARE.
 
 ---
 
+Brand and artwork exclusion:
+
+The MIT grant above applies to source code and documentation, excluding the
+iFanControl App icon, brand marks, custom wordmarks and brand artwork. These
+assets are not open source; all rights are reserved. See BRAND_ASSETS.md for
+scope, screenshot use and contact details. This notice does not revoke valid
+permissions previously granted or alter third-party licenses.
+
+---
+
 Third-party licenses:
 
 kentsmc (https://github.com/exelban/kentsmc)
