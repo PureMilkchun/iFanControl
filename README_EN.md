@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Fan control. In your menu bar.</h1>
+<h1 align="center">Fan control.<br>In your menu bar.</h1>
 
 <p align="center">Watch temperatures. Set fan speed. Make your Mac fit your routine.</p>
 
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>Download PKG</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>Download&nbsp;PKG</strong></a> &nbsp; / &nbsp;
   <a href="https://ifancontrol.puremilkchun.top">Website</a> &nbsp; / &nbsp;
-  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">Release notes</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">Release&nbsp;notes</a> &nbsp; / &nbsp;
   <a href="README.md">中文</a>
 </p>
 

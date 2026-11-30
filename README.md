@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">风扇控制，就在菜单栏。</h1>
+<h1 align="center">风扇控制，<br>就在菜单栏。</h1>
 
 <p align="center">看温度、调转速，让 Mac 按你的习惯散热。</p>
 
