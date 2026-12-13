@@ -1,0 +1,108 @@
+{
+  "version": "3.0.5",
+  "build": 96,
+  "release_channel": "beta",
+  "stable_build": 95,
+  "legacy_build": 52,
+  "package_sha256": "33dc339505d5391c76c458f40b46a5d2d5ff0a2c2c2c0053c6c9ce247b931ccd",
+  "deployment": "08fa0c68-153d-40d3-bd81-97576dde72cd",
+  "deployed_at": "2026-12-13T01:47:06.083635Z",
+  "previous_site_deployment": "469b6706-9e8f-4cbc-a1a7-c7e643bc4dc7",
+  "beta_only": true,
+  "unchanged_assets": 115,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.4",
+    "latest_build": 95,
+    "release_channel": "stable",
+    "published_at": "2026-11-27T13:56:21.123598+00:00",
+    "stable_package_sha256": "f5f23ed1df409289f65840b53c261e7839586f34f1e57fd78caef749bb69445a",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.4-95-f5f23ed1df40.pkg",
+      "pkg_sha256": "394ff366423c5f823f7a01a4b03058d2866dde335f54dff4df6b3e679156275e"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 95,
+      "beta_build": 96,
+      "sha256": "33dc339505d5391c76c458f40b46a5d2d5ff0a2c2c2c0053c6c9ce247b931ccd",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 95,
+      "beta_build": 96,
+      "sha256": "33dc339505d5391c76c458f40b46a5d2d5ff0a2c2c2c0053c6c9ce247b931ccd",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "89f14addcb8c2d32be769d0979be440488125174",
+  "source_branch": "codex/beta-96",
+  "source_tag": "v3.0.5-beta.96",
+  "beta_base_commit": "5c951883f9140edac727f8ea28cab46fc87f1bb2",
+  "changed_app_sources": [
+    "Sources/MacFanControl/main.swift",
+    "Sources/MacFanControl/StatusRing.swift",
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "89f14addcb8c2d32be769d0979be440488125174",
+    "source_dirty": false,
+    "version": "3.0.5",
+    "build": 96,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "551c45474b812b64271e60008723a8ae97c3e5f360eb10a0fc58fd5f102ed592",
+    "info_plist_sha256": "3067a9e2720c4ed9c27589ac919db66e55d7ecfc172b5bfa8972306e678e83c6",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "final_payload": {
+    "package_sha256": "33dc339505d5391c76c458f40b46a5d2d5ff0a2c2c2c0053c6c9ce247b931ccd",
+    "build": 96,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "551c45474b812b64271e60008723a8ae97c3e5f360eb10a0fc58fd5f102ed592",
+    "payload_matches_built_app": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.5-96.pkg?build=96",
+  "status_bar_verification": [
+    "Native AppKit controls and status button with synthetic telemetry",
+    "English and Chinese display settings rendered with both appearances",
+    "Independent color settings and persistence across display mode changes",
+    "Stale readings, zero RPM, matched fan limits, three-digit temperatures",
+    "Client opt-in, stable isolation and stable restore manifest checks"
+  ],
+  "limitations": [
+    "No in-place installation or downgrade performed.",
+    "The app is ad-hoc signed. The PKG has no Developer ID signature or notarization.",
+    "Hardware fan control was not exercised."
+  ],
+  "homepage_verified_on_both_origins": true,
+  "custom_domain_edge_snippets_verified": true
+}
