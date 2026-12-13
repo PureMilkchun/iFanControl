@@ -13,6 +13,7 @@ import Darwin
 import Foundation
 import FanCurveEditor
 import IOReportBridge
+import ImageIO
 import OSLog
 import ServiceManagement
 
@@ -2806,6 +2807,30 @@ class UpdateService: NSObject {
     }
 }
 
+@MainActor
+private enum MenuBarAppIcon {
+    static let mode = "iconOnly"
+    static let button = image(side: 22)
+    static let preview = image(side: 66)
+
+    // Decode the bundled artwork once per size without resizing the shared application icon.
+    private static func image(side: CGFloat) -> NSImage {
+        let size = NSSize(width: side, height: side)
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: Int(side * 2)
+        ]
+        if let url = Bundle.main.url(forResource: "icon", withExtension: "png"),
+           let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+           let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) {
+            return NSImage(cgImage: thumbnail, size: size)
+        }
+        let fallback = NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
+        fallback.size = size
+        return fallback
+    }
+}
+
 // 菜单栏管理
 @MainActor
 class MenuBarManager: NSObject {
@@ -3472,21 +3497,24 @@ class MenuBarManager: NSObject {
         let mode = displayMode
         let controlStatus = currentControlStatusLine()
         let ringStyle = RingStyle(rawValue: mode)
-        if ringStyle == nil && lastRing != nil {
+        let showsImage = ringStyle != nil || mode == MenuBarAppIcon.mode
+        if !showsImage && statusItem.button?.image != nil {
             lastRing = nil
             statusItem.button?.setAccessibilityLabel(nil)
         }
-        if mode != "mini" && ringStyle == nil { statusItem.button?.toolTip = nil }
-        if let style = ringStyle {
-            let speed = displayData.isRPMAvailable
-                ? StatusRing.speedFraction(rpms: bgSnapshot.fanRPMs, fans: FanManager.shared.fans) : nil
-            let frame = StatusRing(style: style, temperature: Int(displayData.temperatureNumberText),
-                                   fraction: speed, colored: style.colored)
+        if mode != "mini" && !showsImage { statusItem.button?.toolTip = nil }
+        if showsImage {
+            let frame = ringStyle.map { style in
+                let speed = displayData.isRPMAvailable
+                    ? StatusRing.speedFraction(rpms: bgSnapshot.fanRPMs, fans: FanManager.shared.fans) : nil
+                return StatusRing(style: style, temperature: Int(displayData.temperatureNumberText),
+                                  fraction: speed, colored: style.colored)
+            }
             miniStatusView?.isHidden = true
             if lastRing != frame || statusItem.button?.image == nil {
                 statusItem.button?.title = ""
                 statusItem.button?.imagePosition = .imageOnly
-                statusItem.button?.image = frame.image()
+                statusItem.button?.image = frame?.image() ?? MenuBarAppIcon.button
                 statusItem.length = NSStatusItem.squareLength
                 lastRing = frame
             }
@@ -4450,8 +4478,9 @@ class DisplaySettingsWindowController: NSWindowController {
     var onSettingsChanged: (() -> Void)?
 
     private let previewField = NSTextField(labelWithString: "")
-    private let modes = ["full", "compact", "mini", RingStyle.dualArc.rawValue, RingStyle.gauge.rawValue]
-    private let ringPreview = NSImageView()
+    private let modes = ["full", "compact", "mini", RingStyle.dualArc.rawValue, RingStyle.gauge.rawValue, MenuBarAppIcon.mode]
+    private let imagePreview = NSImageView()
+    private let displayHint = NativeInterface.label("", size: 11, color: .secondaryLabelColor)
     private let ringOptions = NSStackView()
     private let ringColor = NSButton(checkboxWithTitle: "", target: nil, action: nil)
     private let ringLegend = NativeInterface.label("", size: 12, color: .secondaryLabelColor)
@@ -4568,12 +4597,17 @@ class DisplaySettingsWindowController: NSWindowController {
         root.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(root)
 
         let labels = [appL10n("完整", "Full"), appL10n("简洁", "Compact"), appL10n("迷你", "Mini"),
-                      appL10n("双弧风扇", "Dual Arc"), appL10n("环形仪表", "Gauge")]
+                      appL10n("双弧风扇", "Dual Arc"), appL10n("环形仪表", "Gauge"), appL10n("纯图标", "Icon Only")]
         modeControl = NSSegmentedControl(labels: labels, trackingMode: .selectOne, target: self, action: #selector(modeSelectionChanged))
         modeControl.segmentStyle = .rounded
         modeControl.setAccessibilityLabel(appL10n("菜单栏显示模式", "Menu bar display mode"))
-        modeControl.controlSize = .small; modeControl.font = .systemFont(ofSize: 12)
-        for index in modes.indices { modeControl.setWidth(index < 3 ? 65 : 78, forSegment: index) }
+        let modeFont = NSFont.systemFont(ofSize: 12)
+        modeControl.controlSize = .small
+        modeControl.font = modeFont
+        for (index, label) in labels.enumerated() {
+            let width = (label as NSString).size(withAttributes: [.font: modeFont]).width
+            modeControl.setWidth(max(51, ceil(width) + 19), forSegment: index)
+        }
         let modeRow = NSStackView(views: [NativeInterface.label(appL10n("显示模式", "Display mode"), size: 12, color: .secondaryLabelColor), NSView(), modeControl])
         root.addArrangedSubview(modeRow)
         modeRow.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
@@ -4585,9 +4619,9 @@ class DisplaySettingsWindowController: NSWindowController {
         previewField.identifier = NSUserInterfaceItemIdentifier("display-preview")
         preview.addArrangedSubview(previewField)
         previewField.heightAnchor.constraint(equalToConstant: 50).isActive = true
-        ringPreview.imageScaling = .scaleNone
-        ringPreview.setAccessibilityElement(false)
-        preview.addArrangedSubview(ringPreview)
+        imagePreview.imageScaling = .scaleNone
+        imagePreview.setAccessibilityElement(false)
+        preview.addArrangedSubview(imagePreview)
         root.addArrangedSubview(preview)
         preview.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
 
@@ -4612,8 +4646,7 @@ class DisplaySettingsWindowController: NSWindowController {
         ringOptions.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
 
         let footer = NSStackView(); footer.spacing = 8
-        let hint = NativeInterface.label(appL10n("示例数值 · 设置即时生效", "Sample values · Changes apply immediately"), size: 11, color: .secondaryLabelColor)
-        footer.addArrangedSubview(hint); footer.addArrangedSubview(NSView())
+        footer.addArrangedSubview(displayHint); footer.addArrangedSubview(NSView())
         let swap = NativeInterface.button(appL10n("交换上下行", "Swap lines"), target: self, action: #selector(swapLines), small: true)
         swap.toolTip = appL10n("交换两行的内容和样式", "Swap the content and style of both lines")
         swapButton = swap
@@ -4688,9 +4721,15 @@ class DisplaySettingsWindowController: NSWindowController {
             let result = MiniDisplayFormatter.line(values: texts.map { $0.0 }, units: texts.map { $0.1 }, style: style.rawValue, mode: "A")
             return result.primary + result.accent
         }
+        if currentDisplayMode == MenuBarAppIcon.mode {
+            imagePreview.image = MenuBarAppIcon.preview
+            displayHint.stringValue = appL10n("悬停查看温度和转速，点击打开菜单", "Hover for temperature and fan speed. Click to open the menu.")
+            return
+        }
+        displayHint.stringValue = appL10n("示例数值 · 设置即时生效", "Sample values · Changes apply immediately")
         if let style = RingStyle(rawValue: currentDisplayMode) {
             let example = StatusRing(style: style, temperature: 65, fraction: 2400.0 / 4900, colored: style.colored)
-            ringPreview.image = example.image(side: 66)
+            imagePreview.image = example.image(side: 66)
             ringColor.state = style.colored ? .on : .off
             ringColor.title = style == .dualArc
                 ? appL10n("温度弧随温度变色", "Color the upper arc by temperature")
@@ -4839,12 +4878,16 @@ class DisplaySettingsWindowController: NSWindowController {
         miniOptionsStack.isHidden = !showMini
         swapButton.isHidden = !showMini
         ringOptions.isHidden = !showRing
-        ringPreview.isHidden = !showRing
-        previewField.isHidden = showRing
+        let showImage = showRing || mode == MenuBarAppIcon.mode
+        imagePreview.isHidden = !showImage
+        previewField.isHidden = showImage
         refreshPreview()
         guard let window else { return }
         var frame = window.frame
-        let height: CGFloat = showMini ? 400 : (showRing ? 300 : 235)
+        let height: CGFloat
+        if showMini { height = 400 }
+        else if showRing { height = 300 }
+        else { height = showImage ? 250 : 235 }
         frame.origin.y += frame.height - height
         frame.size.height = height
         window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)

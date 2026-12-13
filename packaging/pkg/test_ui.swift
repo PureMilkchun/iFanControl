@@ -34,21 +34,31 @@
             c.modeSelectionChanged(c.modeControl)
             precondition(c.currentDisplayMode == style.rawValue && c.modeControl.selectedSegment == index)
             precondition(c.miniOptionsStack.isHidden && c.swapButton.isHidden && !c.ringOptions.isHidden)
-            precondition(c.previewField.isHidden && !c.ringPreview.isHidden)
-            precondition(c.ringPreview.image?.size.width == 66)
+            precondition(c.previewField.isHidden && !c.imagePreview.isHidden)
+            precondition(c.imagePreview.image?.size.width == 66)
             precondition(style.colored == (style == .dualArc))
             c.ringColor.performClick(nil)
             precondition(style.colored == (style == .gauge))
             let again = DisplaySettingsWindowController()
             precondition(again.modeControl.selectedSegment == index && again.ringColor.state == c.ringColor.state)
-            precondition(again.ringPreview.image?.isTemplate == !style.colored)
+            precondition(again.imagePreview.image?.isTemplate == !style.colored)
             c.ringColor.performClick(nil)
             again.window?.close()
         }
         precondition(refreshes == 6)
+        c.modeControl.selectedSegment = 5
+        c.modeSelectionChanged(c.modeControl)
+        precondition(refreshes == 7 && c.currentDisplayMode == "iconOnly")
+        precondition(c.ringOptions.isHidden && c.swapButton.isHidden && c.miniOptionsStack.isHidden)
+        precondition(c.previewField.isHidden && !c.imagePreview.isHidden)
+        precondition(c.imagePreview.image === MenuBarAppIcon.preview && c.imagePreview.image?.size.width == 66)
+        let iconSettings = DisplaySettingsWindowController()
+        precondition(iconSettings.modeControl.selectedSegment == 5 && iconSettings.displayHint.stringValue.contains("Hover"))
+        iconSettings.window?.close()
+        precondition(RingStyle.dualArc.colored && !RingStyle.gauge.colored)
         c.modeControl.selectedSegment = 2
         c.modeSelectionChanged(c.modeControl)
-        precondition(c.previewField.stringValue == previousLines && !c.swapButton.isHidden && c.ringPreview.isHidden)
+        precondition(c.previewField.stringValue == previousLines && !c.swapButton.isHidden && c.imagePreview.isHidden)
         let fans = [FanInfo(index: 0, actualKey: "F0Ac", minRPM: 0, maxRPM: 4000),
                     FanInfo(index: 1, actualKey: "F1Ac", minRPM: 0, maxRPM: 6000)]
         precondition(StatusRing.speedFraction(rpms: [0: 2000, 1: 3000], fans: fans) == 0.5)
@@ -183,6 +193,11 @@ extension BackgroundHardwareReader {
         }
         setupMiniStatusHostingView()
         let button = item.button!
+        let menu = NSMenu()
+        item.menu = menu
+        displayMode = "iconOnly"
+        updateDynamicMenuItems()
+        precondition(button.image === MenuBarAppIcon.button && button.title.isEmpty && item.menu === menu)
         for style in [RingStyle.dualArc, .gauge] {
             displayMode = style.rawValue
             BackgroundHardwareReader.shared.seedRing(rpm: 2450)
@@ -201,13 +216,38 @@ extension BackgroundHardwareReader {
             updateDynamicMenuItems()
             precondition(lastRing?.temperature == 105 && lastRing?.fraction == nil)
             precondition(button.toolTip?.contains("2450") == false)
+            displayMode = "iconOnly"
+            BackgroundHardwareReader.shared.seedRing(rpm: 2300)
+            updateDynamicMenuItems()
+            let icon = button.image
+            precondition(icon === MenuBarAppIcon.button && icon?.size.width == 22 && icon?.isTemplate == false)
+            precondition(lastRing == nil && button.title.isEmpty && button.imagePosition == .imageOnly)
+            precondition(item.menu === menu && miniStatusView?.isHidden == true)
+            precondition(button.toolTip?.contains("2300") == true && button.accessibilityLabel()?.contains("105") == true)
+            BackgroundHardwareReader.shared.seedRing(temperatureAge: 60, rpm: 0)
+            updateDynamicMenuItems()
+            precondition(button.image === icon && button.toolTip?.contains("105") == false)
+            precondition(button.toolTip?.contains("0 RPM") == true)
+            BackgroundHardwareReader.shared.seedRing(rpm: 2300, rpmAge: 60)
+            updateDynamicMenuItems()
+            precondition(button.image === icon && button.toolTip?.contains("2300") == false)
             displayMode = "mini"
             updateDynamicMenuItems()
             precondition(button.image == nil && miniStatusView?.isHidden == false)
+            displayMode = "iconOnly"
+            updateDynamicMenuItems()
+            precondition(button.image === icon && miniStatusView?.isHidden == true)
+            displayMode = style.rawValue
+            updateDynamicMenuItems()
+            precondition(button.image !== icon && lastRing?.style == style)
+            displayMode = "iconOnly"
+            updateDynamicMenuItems()
+            precondition(button.image === icon)
             displayMode = "full"
             updateDynamicMenuItems()
             precondition(button.toolTip == nil && !button.title.isEmpty && lastRing == nil)
         }
+        print("PASS: icon-only mode keeps the artwork and menu while hover and accessibility readings update")
         print("PASS: native status button, 105 degrees, stopped fan, independently stale sensors, mode changes")
     }
 }
