@@ -2894,6 +2894,7 @@ class MenuBarManager: NSObject {
 
     // Mini display mode: custom NSView with direct Core Text rendering
     private var miniStatusView: MiniStatusView?
+    private var lastRing: StatusRing?
 
     private var speedSettingWindowController: SpeedSettingWindowController?
     private var safetyFloorWindowController: SafetyFloorWindowController?
@@ -3103,6 +3104,7 @@ class MenuBarManager: NSObject {
         if let old = statusItem {
             NSStatusBar.system.removeStatusItem(old)
         }
+        lastRing = nil
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem?.button {
             button.image = nil
@@ -3466,15 +3468,48 @@ class MenuBarManager: NSObject {
             powerSnapshot: powerSnapshot
         )
 
-        // 状态栏标题
-        if displayMode == "compact" {
+        // Use the same cached samples and expiry checks as the text modes.
+        let mode = displayMode
+        let controlStatus = currentControlStatusLine()
+        let ringStyle = RingStyle(rawValue: mode)
+        if ringStyle == nil && lastRing != nil {
+            lastRing = nil
+            statusItem.button?.setAccessibilityLabel(nil)
+        }
+        if mode != "mini" && ringStyle == nil { statusItem.button?.toolTip = nil }
+        if let style = ringStyle {
+            let speed = displayData.isRPMAvailable
+                ? StatusRing.speedFraction(rpms: bgSnapshot.fanRPMs, fans: FanManager.shared.fans) : nil
+            let frame = StatusRing(style: style, temperature: Int(displayData.temperatureNumberText),
+                                   fraction: speed, colored: style.colored)
+            miniStatusView?.isHidden = true
+            if lastRing != frame || statusItem.button?.image == nil {
+                statusItem.button?.title = ""
+                statusItem.button?.imagePosition = .imageOnly
+                statusItem.button?.image = frame.image()
+                statusItem.length = NSStatusItem.squareLength
+                lastRing = frame
+            }
+            let unavailable = appL10n("暂无读数", "Unavailable")
+            let temperature = displayData.isTemperatureAvailable ? displayData.temperatureTextWithUnit : unavailable
+            let rpm = displayData.isRPMAvailable ? displayData.rpmTextWithUnit : unavailable
+            let power = displayData.isPowerAvailable ? displayData.powerTextWithUnit : unavailable
+            let detail = [
+                "\(currentTemperatureSensorName) · \(temperature)",
+                appL10n("实际转速", "Fan speed") + " · " + rpm,
+                appL10n("输入功率", "Input power") + " · " + power,
+                (isAutoMode ? appL10n("自动", "Auto") : appL10n("手动", "Manual")) + " · " + controlStatus.bottomLeft
+            ]
+            statusItem.button?.toolTip = detail.joined(separator: "\n")
+            statusItem.button?.setAccessibilityLabel("iFanControl, " + detail.joined(separator: ", "))
+        } else if mode == "compact" {
             miniStatusView?.isHidden = true
             statusItem.button?.imagePosition = .noImage
             let modeLetter = isAutoMode ? "A" : "M"
             statusItem.button?.title = "\(displayData.temperatureNumberText)｜\(displayData.rpmNumberText)｜\(modeLetter)"
             statusItem.button?.image = nil
             statusItem.length = NSStatusItem.variableLength
-        } else if displayMode == "mini" {
+        } else if mode == "mini" {
             let modeLetter = isAutoMode ? "A" : "M"
 
             let snapshot = ControlStatusStore.load()
@@ -3529,7 +3564,6 @@ class MenuBarManager: NSObject {
 
         // 温度源
         currentSensorItem?.title = appL10n("温度源 \(currentTemperatureSensorName)", "Temperature Source \(currentTemperatureSensorName)")
-        let controlStatus = currentControlStatusLine()
         controlStatusBottomLeftField?.stringValue = controlStatus.bottomLeft
         controlStatusBottomLeftField?.textColor = controlStatus.statusColor
         controlModeField?.stringValue = isAutoMode ? appL10n("自动", "Auto") : appL10n("手动", "Manual")
@@ -3805,7 +3839,6 @@ class MenuBarManager: NSObject {
         displaySettingsWindowController = DisplaySettingsWindowController()
         displaySettingsWindowController?.onSettingsChanged = { [weak self] in
             self?.statusItem?.button?.font = nil
-            self?.statusItem?.length = NSStatusItem.variableLength
             self?.updateDynamicMenuItems()
         }
         displaySettingsWindowController?.showWindow(nil)
@@ -4417,9 +4450,12 @@ class DisplaySettingsWindowController: NSWindowController {
     var onSettingsChanged: (() -> Void)?
 
     private let previewField = NSTextField(labelWithString: "")
-    private var fullRadio: NSButton!
-    private var compactRadio: NSButton!
-    private var miniRadio: NSButton!
+    private let modes = ["full", "compact", "mini", RingStyle.dualArc.rawValue, RingStyle.gauge.rawValue]
+    private let ringPreview = NSImageView()
+    private let ringOptions = NSStackView()
+    private let ringColor = NSButton(checkboxWithTitle: "", target: nil, action: nil)
+    private let ringLegend = NativeInterface.label("", size: 12, color: .secondaryLabelColor)
+    private var swapButton: NSButton!
     private var miniOptionsStack: NSStackView!
     private var modeControl: NSSegmentedControl!
     private var topStylePopup: NSPopUpButton!
@@ -4531,16 +4567,16 @@ class DisplaySettingsWindowController: NSWindowController {
         root.orientation = .vertical; root.alignment = .leading; root.spacing = 18
         root.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(root)
 
-        modeControl = NSSegmentedControl(labels: [appL10n("完整", "Full"), appL10n("简洁", "Compact"), appL10n("迷你", "Mini")], trackingMode: .selectOne, target: self, action: #selector(modeSelectionChanged))
+        let labels = [appL10n("完整", "Full"), appL10n("简洁", "Compact"), appL10n("迷你", "Mini"),
+                      appL10n("双弧风扇", "Dual Arc"), appL10n("环形仪表", "Gauge")]
+        modeControl = NSSegmentedControl(labels: labels, trackingMode: .selectOne, target: self, action: #selector(modeSelectionChanged))
         modeControl.segmentStyle = .rounded
         modeControl.setAccessibilityLabel(appL10n("菜单栏显示模式", "Menu bar display mode"))
         modeControl.controlSize = .small; modeControl.font = .systemFont(ofSize: 12)
-        for index in 0..<3 { modeControl.setWidth(70, forSegment: index) }
+        for index in modes.indices { modeControl.setWidth(index < 3 ? 65 : 78, forSegment: index) }
         let modeRow = NSStackView(views: [NativeInterface.label(appL10n("显示模式", "Display mode"), size: 12, color: .secondaryLabelColor), NSView(), modeControl])
         root.addArrangedSubview(modeRow)
         modeRow.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
-        // The existing state controls preserve the update and preference semantics.
-        fullRadio = makeRadioButton(""); compactRadio = makeRadioButton(""); miniRadio = makeRadioButton("")
 
         let preview = NSStackView(); preview.orientation = .vertical; preview.spacing = 10; preview.alignment = .centerX
         preview.addArrangedSubview(NativeInterface.label(appL10n("菜单栏预览", "Menu bar preview"), size: 11, weight: .medium, color: .secondaryLabelColor))
@@ -4549,6 +4585,9 @@ class DisplaySettingsWindowController: NSWindowController {
         previewField.identifier = NSUserInterfaceItemIdentifier("display-preview")
         preview.addArrangedSubview(previewField)
         previewField.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        ringPreview.imageScaling = .scaleNone
+        ringPreview.setAccessibilityElement(false)
+        preview.addArrangedSubview(ringPreview)
         root.addArrangedSubview(preview)
         preview.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
 
@@ -4562,11 +4601,22 @@ class DisplaySettingsWindowController: NSWindowController {
         root.addArrangedSubview(miniOptionsStack)
         miniOptionsStack.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
 
+        ringOptions.orientation = .vertical
+        ringOptions.alignment = .centerX
+        ringOptions.spacing = 12
+        ringOptions.addArrangedSubview(ringLegend)
+        ringColor.target = self
+        ringColor.action = #selector(ringColorChanged)
+        ringOptions.addArrangedSubview(ringColor)
+        root.addArrangedSubview(ringOptions)
+        ringOptions.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
+
         let footer = NSStackView(); footer.spacing = 8
         let hint = NativeInterface.label(appL10n("示例数值 · 设置即时生效", "Sample values · Changes apply immediately"), size: 11, color: .secondaryLabelColor)
         footer.addArrangedSubview(hint); footer.addArrangedSubview(NSView())
         let swap = NativeInterface.button(appL10n("交换上下行", "Swap lines"), target: self, action: #selector(swapLines), small: true)
         swap.toolTip = appL10n("交换两行的内容和样式", "Swap the content and style of both lines")
+        swapButton = swap
         footer.addArrangedSubview(swap); root.addArrangedSubview(footer)
         footer.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
         NSLayoutConstraint.activate([
@@ -4608,11 +4658,19 @@ class DisplaySettingsWindowController: NSWindowController {
     }
 
     @objc private func modeSelectionChanged(_ sender: NSSegmentedControl) {
-        fullRadio.state = sender.selectedSegment == 0 ? .on : .off
-        compactRadio.state = sender.selectedSegment == 1 ? .on : .off
-        miniRadio.state = sender.selectedSegment == 2 ? .on : .off
-        displayModeChanged(miniRadio)
+        guard modes.indices.contains(sender.selectedSegment) else { return }
+        currentDisplayMode = modes[sender.selectedSegment]
+        updateModeLayout()
+        onSettingsChanged?()
     }
+
+    @objc private func ringColorChanged(_ sender: NSButton) {
+        guard let style = RingStyle(rawValue: currentDisplayMode) else { return }
+        style.colored = sender.state == .on
+        refreshPreview()
+        onSettingsChanged?()
+    }
+
     @objc private func topPopupChanged(_ sender: NSPopUpButton) {
         guard Self.allStyles.indices.contains(sender.indexOfSelectedItem), let state = topStyleRadios[Self.allStyles[sender.indexOfSelectedItem].key.rawValue] else { return }
         topStyleChanged(state)
@@ -4629,6 +4687,18 @@ class DisplaySettingsWindowController: NSWindowController {
             }
             let result = MiniDisplayFormatter.line(values: texts.map { $0.0 }, units: texts.map { $0.1 }, style: style.rawValue, mode: "A")
             return result.primary + result.accent
+        }
+        if let style = RingStyle(rawValue: currentDisplayMode) {
+            let example = StatusRing(style: style, temperature: 65, fraction: 2400.0 / 4900, colored: style.colored)
+            ringPreview.image = example.image(side: 66)
+            ringColor.state = style.colored ? .on : .off
+            ringColor.title = style == .dualArc
+                ? appL10n("温度弧随温度变色", "Color the upper arc by temperature")
+                : appL10n("数字随温度变色", "Color the digits by temperature")
+            ringLegend.stringValue = style == .dualArc
+                ? appL10n("上弧：温度 65°C　下弧：转速 2400 RPM", "Upper arc: 65°C   ·   Lower arc: 2400 RPM")
+                : appL10n("中央：温度 65°C　外环：转速 2400 RPM", "Center: 65°C   ·   Outer arc: 2400 RPM")
+            return
         }
         switch currentDisplayMode {
         case "compact": previewField.stringValue = "65｜2400｜A"
@@ -4693,31 +4763,11 @@ class DisplaySettingsWindowController: NSWindowController {
     }
 
     private func loadCurrentSettings() {
-        switch currentDisplayMode {
-        case "compact": compactRadio.state = .on
-        case "mini":    miniRadio.state = .on
-        default:        fullRadio.state = .on
-        }
-
         syncMiniLineControls()
-        updateMiniOptionsVisibility()
-        refreshPreview()
+        updateModeLayout()
     }
 
     // MARK: - Actions
-
-    @objc private func displayModeChanged(_ sender: NSButton) {
-        if fullRadio.state == .on {
-            currentDisplayMode = "full"
-        } else if compactRadio.state == .on {
-            currentDisplayMode = "compact"
-        } else {
-            currentDisplayMode = "mini"
-        }
-        updateMiniOptionsVisibility()
-        refreshPreview()
-        onSettingsChanged?()
-    }
 
     @objc private func topSourceChanged(_ sender: NSButton) {
         guard let key = topSourceCheckboxes.first(where: { $0.value === sender })?.key,
@@ -4781,14 +4831,20 @@ class DisplaySettingsWindowController: NSWindowController {
         onSettingsChanged?()
     }
 
-    private func updateMiniOptionsVisibility() {
-        modeControl.selectedSegment = fullRadio.state == .on ? 0 : compactRadio.state == .on ? 1 : 2
-        let showMini = miniRadio.state == .on
+    private func updateModeLayout() {
+        let mode = currentDisplayMode
+        modeControl.selectedSegment = modes.firstIndex(of: mode) ?? 0
+        let showRing = RingStyle(rawValue: mode) != nil
+        let showMini = mode == "mini"
         miniOptionsStack.isHidden = !showMini
+        swapButton.isHidden = !showMini
+        ringOptions.isHidden = !showRing
+        ringPreview.isHidden = !showRing
+        previewField.isHidden = showRing
         refreshPreview()
         guard let window else { return }
         var frame = window.frame
-        let height: CGFloat = showMini ? 400 : 235
+        let height: CGFloat = showMini ? 400 : (showRing ? 300 : 235)
         frame.origin.y += frame.height - height
         frame.size.height = height
         window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)

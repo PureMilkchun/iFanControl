@@ -26,6 +26,38 @@
         c.modeControl.selectedSegment = 2; c.modeSelectionChanged(c.modeControl)
         c.topStylePopup.selectItem(at: 0); c.topPopupChanged(c.topStylePopup)
         precondition(c.currentMiniTopLine.style.rawValue == "value" && c.previewField.stringValue.hasPrefix("2400\n"))
+        let previousLines = c.previewField.stringValue
+        var refreshes = 0
+        c.onSettingsChanged = { refreshes += 1 }
+        for (index, style) in [(3, RingStyle.dualArc), (4, .gauge)] {
+            c.modeControl.selectedSegment = index
+            c.modeSelectionChanged(c.modeControl)
+            precondition(c.currentDisplayMode == style.rawValue && c.modeControl.selectedSegment == index)
+            precondition(c.miniOptionsStack.isHidden && c.swapButton.isHidden && !c.ringOptions.isHidden)
+            precondition(c.previewField.isHidden && !c.ringPreview.isHidden)
+            precondition(c.ringPreview.image?.size.width == 66)
+            precondition(style.colored == (style == .dualArc))
+            c.ringColor.performClick(nil)
+            precondition(style.colored == (style == .gauge))
+            let again = DisplaySettingsWindowController()
+            precondition(again.modeControl.selectedSegment == index && again.ringColor.state == c.ringColor.state)
+            precondition(again.ringPreview.image?.isTemplate == !style.colored)
+            c.ringColor.performClick(nil)
+            again.window?.close()
+        }
+        precondition(refreshes == 6)
+        c.modeControl.selectedSegment = 2
+        c.modeSelectionChanged(c.modeControl)
+        precondition(c.previewField.stringValue == previousLines && !c.swapButton.isHidden && c.ringPreview.isHidden)
+        let fans = [FanInfo(index: 0, actualKey: "F0Ac", minRPM: 0, maxRPM: 4000),
+                    FanInfo(index: 1, actualKey: "F1Ac", minRPM: 0, maxRPM: 6000)]
+        precondition(StatusRing.speedFraction(rpms: [0: 2000, 1: 3000], fans: fans) == 0.5)
+        precondition(StatusRing.speedFraction(rpms: [1: 2000, 0: 2000], fans: fans) == 0.5)
+        precondition(StatusRing.speedFraction(rpms: [1: 6200], fans: fans) == 1)
+        precondition(StatusRing.speedFraction(rpms: [0: 0], fans: fans) == 0)
+        precondition(StatusRing.speedFraction(rpms: [0: 2000], fans: []) == nil)
+        precondition(StatusRing.speedFraction(rpms: [:], fans: fans) == nil)
+        print("PASS: both ring modes, independent colors, preview, mini retention, matched fan limits")
         c.window?.close();reopened.window?.close()
         print("PASS: legacy display preferences, ordered deduplication, last-source guard, shared formatting, swap and reopening persistence")
     }
@@ -113,5 +145,69 @@
         precondition(c.currentSection == .overview && c.sidebarButtons[.developer] == nil && !UpdatePreferences.shared.betaEnabled)
         c.window?.close()
         print("PASS: isolated active help-page layout, bounded window, developer availability and exit")
+    }
+}
+@MainActor extension FanManager {
+    fileprivate func setRingTestProfile() {
+        fanCount = 1
+        fans = [FanInfo(index: 0, actualKey: "F0Ac", minRPM: 0, maxRPM: 4900)]
+        currentMaxRPM = 4900
+        availableTemperatureSensors = [TemperatureSensorDefinition(key: "Tp01", name: "CPU Performance 1")]
+        cachedTemperatures = ["Tp01": 65]
+    }
+}
+
+extension BackgroundHardwareReader {
+    fileprivate func seedRing(temperatureAge: TimeInterval = 0, rpm: Int, rpmAge: TimeInterval = 0) {
+        lock.withLock {
+            _temperatures = ["Tp01": 105]
+            _fanRPMs = [0: rpm]
+            _lastSuccessfulTemperatureRefresh = Date(timeIntervalSinceNow: -temperatureAge)
+            _lastSuccessfulFanRPMRefresh = Date(timeIntervalSinceNow: -rpmAge)
+        }
+    }
+}
+
+@MainActor extension MenuBarManager {
+    func runRingRegression() {
+        ConfigManager.shared.saveConfig(Config(version: "1.0", curve: defaultFanCurve(maxRPM: 4900),
+            mode: "auto", autoStart: false, maxRPM: 4900, manualRPM: 2400))
+        FanManager.shared.setRingTestProfile()
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem = item
+        let previous = displayMode
+        defer {
+            displayMode = previous
+            NSStatusBar.system.removeStatusItem(item)
+            statusItem = nil
+        }
+        setupMiniStatusHostingView()
+        let button = item.button!
+        for style in [RingStyle.dualArc, .gauge] {
+            displayMode = style.rawValue
+            BackgroundHardwareReader.shared.seedRing(rpm: 2450)
+            updateDynamicMenuItems()
+            precondition(lastRing == StatusRing(style: style, temperature: 105, fraction: 0.5, colored: style.colored))
+            precondition(button.title.isEmpty && button.image?.isTemplate == !style.colored)
+            precondition(button.image?.size.width == 22 && miniStatusView?.isHidden == true)
+            precondition(button.toolTip?.contains("2450") == true && button.accessibilityLabel()?.contains("105") == true)
+            let image = button.image
+            updateDynamicMenuItems()
+            precondition(button.image === image)
+            BackgroundHardwareReader.shared.seedRing(temperatureAge: 60, rpm: 0)
+            updateDynamicMenuItems()
+            precondition(lastRing?.temperature == nil && lastRing?.fraction == 0)
+            BackgroundHardwareReader.shared.seedRing(rpm: 2450, rpmAge: 60)
+            updateDynamicMenuItems()
+            precondition(lastRing?.temperature == 105 && lastRing?.fraction == nil)
+            precondition(button.toolTip?.contains("2450") == false)
+            displayMode = "mini"
+            updateDynamicMenuItems()
+            precondition(button.image == nil && miniStatusView?.isHidden == false)
+            displayMode = "full"
+            updateDynamicMenuItems()
+            precondition(button.toolTip == nil && !button.title.isEmpty && lastRing == nil)
+        }
+        print("PASS: native status button, 105 degrees, stopped fan, independently stale sensors, mode changes")
     }
 }

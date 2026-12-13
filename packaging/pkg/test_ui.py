@@ -31,9 +31,9 @@ with tempfile.TemporaryDirectory(prefix='ifan-ui-tests-') as d:
     s=(ROOT/'Sources/MacFanControl/main.swift').read_text().split('// 主函数')[0].replace(expr,replacement)
     a=s.index('    private init() {',s.index('final class PowerTelemetryReader'));b=s.index('    var snapshot:',a)
     s=s[:a]+'    private init() {}\n\n'+s[b:]
-    a=s.index('    func sendFeedback(content: String, email: String) async -> Bool {');b=s.index('\n}\n\n@MainActor\nclass SafetyFloorWindowController',a)
-    s=s[:a]+'''    func sendFeedback(content: String, email: String) async -> Bool {
-        try? await Task.sleep(for:.milliseconds(20));return !content.contains("fail")
+    a=s.index('    func sendFeedback(content: String, email: String, attachDiagnostics: Bool) async -> Outcome {');b=s.index('\n}\n\n@MainActor\nclass SafetyFloorWindowController',a)
+    s=s[:a]+'''    func sendFeedback(content: String, email: String, attachDiagnostics: Bool) async -> Outcome {
+        try? await Task.sleep(for:.milliseconds(20));return content.contains("fail") ? .notSent : .sent
     }
 '''+s[b:]
     s+='\n'+(ROOT/'packaging/pkg/test_ui.swift').read_text()+'\n'+(ROOT/'packaging/pkg/render_brand.swift').read_text()+'''
@@ -52,6 +52,7 @@ Task { @MainActor in
         }
         try FanCurvePresetWindowController.runUIRegression()
         DisplaySettingsWindowController.runUIRegression()
+        MenuBarManager.shared.runRingRegression()
         PowerConsumptionWindowController.runUIRegression()
         HelpWindowController.runUIRegression()
         try await FeedbackWindowController.runUIRegression()
