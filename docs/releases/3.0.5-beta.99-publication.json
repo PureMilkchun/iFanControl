@@ -1,0 +1,105 @@
+{
+  "version": "3.0.5",
+  "build": 99,
+  "release_channel": "beta",
+  "stable_build": 95,
+  "legacy_build": 52,
+  "package_sha256": "84f0a62bc33f036bc8b40f030bf89b7bf9d009ffa6b77003d332e89861f00687",
+  "deployment": "373c3df0-301f-486f-beee-03cc8fd7be9e",
+  "deployed_at": "2026-12-13T03:32:33.280943Z",
+  "previous_site_deployment": "fa0a02bd-46e7-416c-a958-46dc4de65bb3",
+  "beta_only": true,
+  "unchanged_assets": 118,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.4",
+    "latest_build": 95,
+    "release_channel": "stable",
+    "published_at": "2026-11-27T13:56:21.123598+00:00",
+    "stable_package_sha256": "f5f23ed1df409289f65840b53c261e7839586f34f1e57fd78caef749bb69445a",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.4-95-f5f23ed1df40.pkg",
+      "pkg_sha256": "394ff366423c5f823f7a01a4b03058d2866dde335f54dff4df6b3e679156275e"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 95,
+      "beta_build": 99,
+      "sha256": "84f0a62bc33f036bc8b40f030bf89b7bf9d009ffa6b77003d332e89861f00687",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 95,
+      "beta_build": 99,
+      "sha256": "84f0a62bc33f036bc8b40f030bf89b7bf9d009ffa6b77003d332e89861f00687",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "3bf76f9c45dc6191db0ef1c227e8105f7393f4a8",
+  "source_branch": "codex/beta-99",
+  "source_tag": "v3.0.5-beta.99",
+  "beta_base_commit": "34e5e815a66f53b336f32c979c13137311d8db97",
+  "changed_app_sources": [
+    "Sources/MacFanControl/main.swift",
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "3bf76f9c45dc6191db0ef1c227e8105f7393f4a8",
+    "source_dirty": false,
+    "version": "3.0.5",
+    "build": 99,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "e9aed36b889088b63188c0bfef220793d4c486f0b2670628889877db8ce1987a",
+    "info_plist_sha256": "78d47be4a87038db814d6a84cc0f57bb3d07f5e4265c629512ba65faea463b17",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "final_payload": {
+    "package_sha256": "84f0a62bc33f036bc8b40f030bf89b7bf9d009ffa6b77003d332e89861f00687",
+    "build": 99,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "e9aed36b889088b63188c0bfef220793d4c486f0b2670628889877db8ce1987a",
+    "payload_matches_built_app": true,
+    "icon_matches_source": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.5-99.pkg?build=99",
+  "homepage_verified_on_both_origins": true,
+  "custom_domain_edge_snippets_verified": true,
+  "status_bar_verification": [
+    "Chinese and English native menus open Display Settings directly above More, reuse the visible window and have no nested duplicate.",
+    "Native display mode and updater regression tests."
+  ],
+  "limitations": [
+    "No in-place installation or downgrade performed.",
+    "The app is ad-hoc signed. The PKG has no Developer ID signature or notarization.",
+    "Hardware fan control was not exercised."
+  ]
+}
