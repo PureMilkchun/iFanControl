@@ -1,0 +1,111 @@
+{
+  "version": "3.0.5",
+  "build": 98,
+  "release_channel": "beta",
+  "stable_build": 95,
+  "legacy_build": 52,
+  "package_sha256": "10f776466c9e0fae70c29f93ff47171f3ae3ee4382900a67a36d8ddd1824625b",
+  "deployment": "fa0a02bd-46e7-416c-a958-46dc4de65bb3",
+  "deployed_at": "2026-12-13T02:48:26.508305Z",
+  "previous_site_deployment": "43eaca64-e589-45c4-9a9b-077111ce4c66",
+  "beta_only": true,
+  "unchanged_assets": 117,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.4",
+    "latest_build": 95,
+    "release_channel": "stable",
+    "published_at": "2026-11-27T13:56:21.123598+00:00",
+    "stable_package_sha256": "f5f23ed1df409289f65840b53c261e7839586f34f1e57fd78caef749bb69445a",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.4-95-f5f23ed1df40.pkg",
+      "pkg_sha256": "394ff366423c5f823f7a01a4b03058d2866dde335f54dff4df6b3e679156275e"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 95,
+      "beta_build": 98,
+      "sha256": "10f776466c9e0fae70c29f93ff47171f3ae3ee4382900a67a36d8ddd1824625b",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 95,
+      "beta_build": 98,
+      "sha256": "10f776466c9e0fae70c29f93ff47171f3ae3ee4382900a67a36d8ddd1824625b",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "73665bf2257018c19af063b43a59ce1e58516789",
+  "source_branch": "codex/beta-98",
+  "source_tag": "v3.0.5-beta.98",
+  "beta_base_commit": "72b1ace79fd2c09b1cbc753e3c81e7aa4aab89a8",
+  "changed_app_sources": [
+    "Sources/MacFanControl/main.swift",
+    "Sources/MacFanControl/StatusRing.swift",
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "73665bf2257018c19af063b43a59ce1e58516789",
+    "source_dirty": false,
+    "version": "3.0.5",
+    "build": 98,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "678e84d78f623f2ba45dbc2ed7c9f0a4bfeada60d40b8d7b0dbaa99126c51d2e",
+    "info_plist_sha256": "2471cef26aa5359c146a344bb4403eda083b48250cb7868ca9c40486de1fd337",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "final_payload": {
+    "package_sha256": "10f776466c9e0fae70c29f93ff47171f3ae3ee4382900a67a36d8ddd1824625b",
+    "build": 98,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "678e84d78f623f2ba45dbc2ed7c9f0a4bfeada60d40b8d7b0dbaa99126c51d2e",
+    "payload_matches_built_app": true,
+    "icon_matches_source": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.5-98.pkg?build=98",
+  "homepage_verified_on_both_origins": true,
+  "custom_domain_edge_snippets_verified": true,
+  "status_bar_verification": [
+    "Four temperature bands and both stored color overrides. Native 22pt rendering on light and dark samples. Monochrome template artwork.",
+    "Icon Only persisted across settings windows. App artwork, hover details, accessibility labels and menu binding checked.",
+    "Native AppKit controls and status button with synthetic telemetry",
+    "English and Chinese display settings rendered with both appearances",
+    "Independent color settings and persistence across display mode changes",
+    "Stale readings, zero RPM, matched fan limits, three-digit temperatures",
+    "Client opt-in, stable isolation and stable restore manifest checks"
+  ],
+  "limitations": [
+    "No in-place installation or downgrade performed.",
+    "The app is ad-hoc signed. The PKG has no Developer ID signature or notarization.",
+    "Hardware fan control was not exercised."
+  ]
+}
