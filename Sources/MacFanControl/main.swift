@@ -13,7 +13,6 @@ import Darwin
 import Foundation
 import FanCurveEditor
 import IOReportBridge
-import ImageIO
 import OSLog
 import ServiceManagement
 
@@ -2807,30 +2806,6 @@ class UpdateService: NSObject {
     }
 }
 
-@MainActor
-private enum MenuBarAppIcon {
-    static let mode = "iconOnly"
-    static let button = image(side: 22)
-    static let preview = image(side: 66)
-
-    // Decode the bundled artwork once per size without resizing the shared application icon.
-    private static func image(side: CGFloat) -> NSImage {
-        let size = NSSize(width: side, height: side)
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceThumbnailMaxPixelSize: Int(side * 2)
-        ]
-        if let url = Bundle.main.url(forResource: "icon", withExtension: "png"),
-           let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-           let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) {
-            return NSImage(cgImage: thumbnail, size: size)
-        }
-        let fallback = NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
-        fallback.size = size
-        return fallback
-    }
-}
-
 // 菜单栏管理
 @MainActor
 class MenuBarManager: NSObject {
@@ -4482,6 +4457,7 @@ class DisplaySettingsWindowController: NSWindowController {
     private let imagePreview = NSImageView()
     private let displayHint = NativeInterface.label("", size: 11, color: .secondaryLabelColor)
     private let ringOptions = NSStackView()
+    private let temperatureKey = NSStackView()
     private let ringColor = NSButton(checkboxWithTitle: "", target: nil, action: nil)
     private let ringLegend = NativeInterface.label("", size: 12, color: .secondaryLabelColor)
     private var swapButton: NSButton!
@@ -4619,6 +4595,7 @@ class DisplaySettingsWindowController: NSWindowController {
         previewField.identifier = NSUserInterfaceItemIdentifier("display-preview")
         preview.addArrangedSubview(previewField)
         previewField.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        imagePreview.contentTintColor = .labelColor
         imagePreview.imageScaling = .scaleNone
         imagePreview.setAccessibilityElement(false)
         preview.addArrangedSubview(imagePreview)
@@ -4642,6 +4619,25 @@ class DisplaySettingsWindowController: NSWindowController {
         ringColor.target = self
         ringColor.action = #selector(ringColorChanged)
         ringOptions.addArrangedSubview(ringColor)
+        temperatureKey.spacing = 16
+        for band in TemperatureBand.allCases {
+            let dot = NativeInterface.label("●", size: 12, color: band.adaptiveColor)
+            dot.setAccessibilityElement(false)
+            let caption = NativeInterface.label(band.label, size: 11, color: .secondaryLabelColor)
+            let colorName: String
+            switch band {
+            case .blue: colorName = appL10n("蓝色", "Blue")
+            case .green: colorName = appL10n("绿色", "Green")
+            case .orange: colorName = appL10n("橙色", "Orange")
+            case .red: colorName = appL10n("红色", "Red")
+            }
+            caption.setAccessibilityLabel(colorName + " " + band.label)
+            let entry = NSStackView(views: [dot, caption])
+            entry.spacing = 4
+            entry.alignment = .firstBaseline
+            temperatureKey.addArrangedSubview(entry)
+        }
+        ringOptions.addArrangedSubview(temperatureKey)
         root.addArrangedSubview(ringOptions)
         ringOptions.widthAnchor.constraint(equalTo: root.widthAnchor).isActive = true
 
@@ -4700,7 +4696,7 @@ class DisplaySettingsWindowController: NSWindowController {
     @objc private func ringColorChanged(_ sender: NSButton) {
         guard let style = RingStyle(rawValue: currentDisplayMode) else { return }
         style.colored = sender.state == .on
-        refreshPreview()
+        updateModeLayout()
         onSettingsChanged?()
     }
 
@@ -4731,6 +4727,7 @@ class DisplaySettingsWindowController: NSWindowController {
             let example = StatusRing(style: style, temperature: 65, fraction: 2400.0 / 4900, colored: style.colored)
             imagePreview.image = example.image(side: 66)
             ringColor.state = style.colored ? .on : .off
+            temperatureKey.isHidden = !style.colored
             ringColor.title = style == .dualArc
                 ? appL10n("温度弧随温度变色", "Color the upper arc by temperature")
                 : appL10n("数字随温度变色", "Color the digits by temperature")
@@ -4886,7 +4883,7 @@ class DisplaySettingsWindowController: NSWindowController {
         var frame = window.frame
         let height: CGFloat
         if showMini { height = 400 }
-        else if showRing { height = 300 }
+        else if showRing { height = temperatureKey.isHidden ? 300 : 328 }
         else { height = showImage ? 250 : 235 }
         frame.origin.y += frame.height - height
         frame.size.height = height
