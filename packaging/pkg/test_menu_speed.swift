@@ -38,7 +38,14 @@ extension BackgroundHardwareReader {
     fileprivate func prepareMenuTest() -> (NSMenu, MenuSpeedControl) {
         setIsAutoMode(true)
         createStatusItem()
-        return (menu!, menuSpeedControl!)
+        let root = menu!
+        let displayAction = #selector(showDisplaySettings)
+        let displayItems = root.items.filter { $0.action == displayAction }
+        menuCheck(displayItems.count == 1 && displayItems[0].target === self)
+        menuCheck(displayItems[0].title == appL10n("信息栏展示...", "Display..."))
+        let more = root.item(withTitle: appL10n("更多", "More"))?.submenu
+        menuCheck(more != nil && more?.items.contains(where: { $0.action == displayAction }) == false)
+        return (root, menuSpeedControl!)
     }
 }
 

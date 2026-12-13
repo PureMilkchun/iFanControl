@@ -3310,6 +3310,11 @@ class MenuBarManager: NSObject {
         powerItem.target = self; menu.addItem(powerItem)
         menu.addItem(NSMenuItem.separator())
 
+        // 信息栏展示
+        let displayItem = NSMenuItem(title: appL10n("信息栏展示...", "Display..."), action: #selector(showDisplaySettings), keyEquivalent: "")
+        displayItem.target = self
+        menu.addItem(displayItem)
+
         let settingsItem = NSMenuItem(title: appL10n("更多", "More"), action: nil, keyEquivalent: "")
         let settingsMenu = NSMenu()
         settingsMenu.addItem(hwItem)
@@ -3326,11 +3331,6 @@ class MenuBarManager: NSObject {
         autoItem.target = self
         settingsMenu.addItem(autoItem)
         self.autoStartItem = autoItem
-
-        // 信息栏展示
-        let displayItem = NSMenuItem(title: appL10n("信息栏展示...", "Display..."), action: #selector(showDisplaySettings), keyEquivalent: "")
-        displayItem.target = self
-        settingsMenu.addItem(displayItem)
 
         // 语言
         let languageItem = NSMenuItem(title: appL10n("语言", "Language"), action: nil, keyEquivalent: "")
