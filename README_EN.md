@@ -16,11 +16,11 @@
 <p align="center">
   <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>Download&nbsp;PKG</strong></a> &nbsp; / &nbsp;
   <a href="https://ifancontrol.puremilkchun.top">Website</a> &nbsp; / &nbsp;
-  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">Release&nbsp;notes</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.5">Release&nbsp;notes</a> &nbsp; / &nbsp;
   <a href="README.md">中文</a>
 </p>
 
-<p align="center"><sub>Stable <strong>3.0.4 · Build 95</strong>　｜　<a href="LICENSE">MIT code</a> · <a href="BRAND_ASSETS.md">Brand artwork and App icon: all rights reserved</a></sub></p>
+<p align="center"><sub>Stable <strong>3.0.5 · Build 101</strong>　｜　<a href="LICENSE">MIT code</a> · <a href="BRAND_ASSETS.md">Brand artwork and App icon: all rights reserved</a></sub></p>
 
 ---
 
@@ -42,7 +42,7 @@ Drag five control points or enter exact values. Switch between three presets, re
   <img src="docs/readme/curve-en.webp" width="800" alt="Five-point fan curve editor with three presets, numeric editing and axis direction controls">
 </p>
 
-- **Choose what you see.** Full, Compact and Mini menu bar layouts, with temperature, RPM, mode and power. Power uses the device's DC In input reading; it is an estimate and depends on hardware support.
+- **Choose what you see.** Open Display in the main menu for Full, Compact, Mini, Dual Arc, Gauge or Icon Only. The last three each take one icon slot. Hover for temperature, fan speed and power. Power is an estimate based on the device's DC In reading where available.
 - **Pick a temperature source.** Follow the hottest sensor by default, use CPU / GPU averages, or select a specific sensor.
 - **A floor at critical heat.** Maintain a minimum safety speed while retaining higher speeds requested by your curve. If essential readings fail, the app reports it and falls back or returns control to macOS.
 - **Built for daily use.** Launch at login, in-app updates, Chinese and English interfaces, and a feedback entry right in the menu.

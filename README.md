@@ -16,11 +16,11 @@
 <p align="center">
   <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>下载 PKG</strong></a> &nbsp; / &nbsp;
   <a href="https://ifancontrol.puremilkchun.top">官网</a> &nbsp; / &nbsp;
-  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.4">更新说明</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.5">更新说明</a> &nbsp; / &nbsp;
   <a href="README_EN.md">English</a>
 </p>
 
-<p align="center"><sub>当前正式版 <strong>3.0.4 · Build 95</strong>　｜　<a href="LICENSE">代码 MIT</a> · <a href="BRAND_ASSETS.md">品牌美术与 App 图标保留权利</a></sub></p>
+<p align="center"><sub>当前正式版 <strong>3.0.5 · Build 101</strong>　｜　<a href="LICENSE">代码 MIT</a> · <a href="BRAND_ASSETS.md">品牌美术与 App 图标保留权利</a></sub></p>
 
 ---
 
@@ -42,7 +42,7 @@ iFanControl 是一款面向带风扇 Apple Silicon Mac 的原生菜单栏应用�
   <img src="docs/readme/curve-zh.webp" width="800" alt="五点风扇曲线编辑器，包含三套预设、数值编辑和坐标方向切换">
 </p>
 
-- **信息按需显示**：完整、简洁、迷你三种菜单栏样式，自选温度、转速、模式与功率。功率使用设备提供的 DC In 总输入读数，为估算值，视设备支持。
+- **信息按需显示**　主菜单的「信息栏展示」提供完整、简洁、迷你、双弧风扇、环形仪表和纯图标六种样式。后三款只占一个图标的位置，悬停可看温度、转速和功率。功率为设备提供的 DC In 总输入估算值，视设备支持。
 - **选择温度源**：默认跟随最热传感器，也支持 CPU / GPU 平均温度或指定传感器。
 - **高温有兜底**：临界高温时保留最低安全转速，曲线要求的更高转速仍然生效；必要遥测异常时提示并兜底或交还系统。
 - **日常使用**：开机自启动、应用内更新、中英文界面，以及菜单内的开发者反馈入口。
