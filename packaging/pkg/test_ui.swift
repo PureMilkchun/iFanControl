@@ -1,6 +1,39 @@
 // AppKit controller regressions. All state, network and config use a throwaway test bundle.
+@MainActor extension DisplayUpdateNotice {
+    static func runUIRegression() {
+        let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: key)
+        defer { defaults.removeObject(forKey: key) }
+        let title = appL10n("信息栏展示...", "Display...")
+        func buildItem() -> NSMenuItem {
+            let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+            decorate(item)
+            precondition(item.title == title)
+            return item
+        }
+
+        // First launch creates a config, which must not trigger a notice on the next launch.
+        prepare(existingInstallation: false)
+        prepare(existingInstallation: true)
+        precondition(buildItem().attributedTitle == nil)
+
+        defaults.removeObject(forKey: key)
+        prepare(existingInstallation: true)
+        precondition(buildItem().attributedTitle != nil)
+        prepare(existingInstallation: true)
+        let item = buildItem()
+        precondition(item.attributedTitle != nil)
+        precondition(item.accessibilityLabel() == appL10n("信息栏展示，有新样式", "Display, new styles available"))
+        markRead(item)
+        precondition(item.attributedTitle == nil && item.title == title)
+        prepare(existingInstallation: true)
+        precondition(buildItem().attributedTitle == nil)
+    }
+}
+
 @MainActor extension DisplaySettingsWindowController {
     static func runUIRegression() {
+        DisplayUpdateNotice.runUIRegression()
         UserDefaults.standard.set("mini",forKey:"ifancontrol.ui.display_mode")
         UserDefaults.standard.set("power,rpm,power,invalid",forKey:"ifancontrol.ui.mini_top_source")
         let c=DisplaySettingsWindowController()

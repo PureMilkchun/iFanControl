@@ -2376,6 +2376,7 @@ class ConfigManager {
     static let shared = ConfigManager()
     private let configDir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!.appendingPathComponent("MacFanControl")
     private let configFile: URL
+    var hasSavedConfiguration: Bool { FileManager.default.fileExists(atPath: configFile.path) }
     private var cachedConfig: Config?
     private var cachedConfigMtime: Date?
 
@@ -2807,6 +2808,64 @@ class UpdateService: NSObject {
 }
 
 // 菜单栏管理
+/// One notice per feature revision, shared across Beta and Stable.
+@MainActor
+enum DisplayUpdateNotice {
+    private static let key = "ifancontrol.ui.display_styles_v1.unread"
+
+    static func prepare(existingInstallation: Bool) {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: key) == nil else { return }
+        defaults.set(existingInstallation, forKey: key)
+    }
+
+    static func decorate(_ item: NSMenuItem) {
+        guard UserDefaults.standard.bool(forKey: key) else { return }
+        let plainTitle = item.title
+        let title = NSMutableAttributedString(string: plainTitle + " ", attributes: [.font: NSFont.menuFont(ofSize: 0)])
+        let attachment = NSTextAttachment()
+        attachment.attachmentCell = DotCell(textCell: "")
+        title.append(NSAttributedString(attachment: attachment))
+        item.attributedTitle = title
+        // AppKit copies the attachment character into the searchable title.
+        item.title = plainTitle
+        item.setAccessibilityLabel(appL10n("信息栏展示，有新样式", "Display, new styles available"))
+    }
+
+    static func markRead(_ item: NSMenuItem?) {
+        guard let item, item.attributedTitle != nil else { return }
+        UserDefaults.standard.set(false, forKey: key)
+        item.attributedTitle = nil
+        item.setAccessibilityLabel(nil)
+    }
+
+    // Keep the native menu action, keyboard navigation, title and selection highlight.
+    private final class DotCell: NSTextAttachmentCell {
+        override func cellSize() -> NSSize { NSSize(width: 9, height: 9) }
+
+        override func draw(withFrame cellFrame: NSRect, in controlView: NSView?) {
+            // AppKit normally exposes the whole row. Fall back to the title suffix
+            // when the drawing context clips the shortcut column.
+            var center = NSPoint(x: cellFrame.midX, y: cellFrame.midY)
+            if let view = controlView, let content = view.window?.contentView,
+               let clip = NSGraphicsContext.current?.cgContext.boundingBoxOfClipPath {
+                let windowBounds = view.convert(content.bounds, from: content)
+                let trailing = windowBounds.maxX - 23
+                if trailing > center.x && clip.maxX >= trailing + 5 {
+                    center.x = trailing
+                }
+                center.y = view.bounds.midY
+            }
+            let path = NSBezierPath(ovalIn: NSRect(x: center.x - 3.5, y: center.y - 3.5, width: 7, height: 7))
+            NSColor.systemBlue.setFill()
+            path.fill()
+            NSColor.white.withAlphaComponent(0.75).setStroke()
+            path.lineWidth = 0.75
+            path.stroke()
+        }
+    }
+}
+
 @MainActor
 class MenuBarManager: NSObject {
     static let shared = MenuBarManager()
@@ -2901,6 +2960,7 @@ class MenuBarManager: NSObject {
     private var fanCurveWindowController: NSWindowController?
     private var helpWindowController: HelpWindowController?
     private var feedbackWindowController: FeedbackWindowController?
+    private weak var displayItem: NSMenuItem?
     private var displaySettingsWindowController: DisplaySettingsWindowController?
     private var powerConsumptionWindowController: PowerConsumptionWindowController?
 
@@ -3313,6 +3373,8 @@ class MenuBarManager: NSObject {
         // 信息栏展示
         let displayItem = NSMenuItem(title: appL10n("信息栏展示...", "Display..."), action: #selector(showDisplaySettings), keyEquivalent: "")
         displayItem.target = self
+        self.displayItem = displayItem
+        DisplayUpdateNotice.decorate(displayItem)
         menu.addItem(displayItem)
 
         let settingsItem = NSMenuItem(title: appL10n("更多", "More"), action: nil, keyEquivalent: "")
@@ -3846,6 +3908,9 @@ class MenuBarManager: NSObject {
         }
         displaySettingsWindowController?.showWindow(nil)
         presentWindowFront(displaySettingsWindowController?.window)
+        if displaySettingsWindowController?.window?.isVisible == true {
+            DisplayUpdateNotice.markRead(displayItem)
+        }
     }
 
     @objc func showPowerConsumption() {
@@ -4118,6 +4183,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         FanManager.shared.refreshHardwareProfile()
         startupWindow.setStage(.preferences)
+        // syncHardwareProfile creates config.json on a first launch.
+        DisplayUpdateNotice.prepare(existingInstallation: ConfigManager.shared.hasSavedConfiguration)
         let config = ConfigManager.shared.syncHardwareProfile(maxRPM: FanManager.shared.currentMaxRPM)
         MenuBarManager.shared.setFanCurve(config.curve)
         MenuBarManager.shared.setIsAutoMode(config.mode == "auto")
