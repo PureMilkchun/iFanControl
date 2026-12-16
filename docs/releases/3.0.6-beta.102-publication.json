@@ -1,0 +1,109 @@
+{
+  "version": "3.0.6",
+  "build": 102,
+  "release_channel": "beta",
+  "stable_build": 101,
+  "legacy_build": 52,
+  "package_sha256": "f792f50a42253ab12d0a6a65d279b2abe26bc31478cec01e31848beac501af0a",
+  "deployment": "ad53ae03-1ddb-4d23-81cb-d5d279819fb0",
+  "deployed_at": "2026-12-16T06:07:39.615886Z",
+  "previous_site_deployment": "4f27776b-6f88-4bab-9ab2-7990bb00ac5e",
+  "beta_only": true,
+  "unchanged_assets": 122,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.5",
+    "latest_build": 101,
+    "release_channel": "stable",
+    "published_at": "2026-12-14T09:43:54.789151+00:00",
+    "stable_package_sha256": "ab51629ae1081eae9e15f8aac495924deff035836dc301638329efe1f402b08b",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.5-101-ab51629ae108.pkg",
+      "pkg_sha256": "d1e6dda01c82a8b6f046258094612d7fa56d4780dc7a7b6c0e266f7b3c07a444"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 101,
+      "beta_build": 102,
+      "sha256": "f792f50a42253ab12d0a6a65d279b2abe26bc31478cec01e31848beac501af0a",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 101,
+      "beta_build": 102,
+      "sha256": "f792f50a42253ab12d0a6a65d279b2abe26bc31478cec01e31848beac501af0a",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "aa99e69546931ff0b2d4effa87d94634121ace0c",
+  "source_branch": "codex/beta-102",
+  "source_tag": "v3.0.6-beta.102",
+  "beta_base_commit": "f1d09917b31bb479cb6ebd0a2df0ebfc7699f3c0",
+  "changed_app_sources": [
+    "Sources/MacFanControl/MenuActivation.swift",
+    "Sources/MacFanControl/MenuSpeedControl.swift",
+    "Sources/MacFanControl/main.swift",
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "aa99e69546931ff0b2d4effa87d94634121ace0c",
+    "source_dirty": false,
+    "version": "3.0.6",
+    "build": 102,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "87c0d0faa676fbff6807db86bda4056a395713427fed237fb25123e756e7bd74",
+    "info_plist_sha256": "c5ecd3598bb2fb30dbd23b03e51daefce75ce4c159a74447715f8dda0dbfa3c7",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "final_payload": {
+    "package_sha256": "f792f50a42253ab12d0a6a65d279b2abe26bc31478cec01e31848beac501af0a",
+    "build": 102,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "87c0d0faa676fbff6807db86bda4056a395713427fed237fb25123e756e7bd74",
+    "payload_matches_built_app": true,
+    "icon_matches_source": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.6-102.pkg?build=102",
+  "homepage_verified_on_both_origins": true,
+  "custom_domain_edge_snippets_verified": true,
+  "status_bar_verification": [
+    "Status button press and release in an isolated app with simulated readings. Checked focus, control appearance, manual mode, stepped adjustment, local logs and explicit Display action.",
+    "Native UI, launch and updater regression tests."
+  ],
+  "limitations": [
+    "No in-place installation or downgrade performed.",
+    "The app is ad-hoc signed. The PKG has no Developer ID signature or notarization.",
+    "Hardware fan control was not exercised.",
+    "Menu behavior tested on macOS 27.0.1 with process-local mouse events. macOS 15 and affected hardware unverified."
+  ],
+  "installer_payload_and_script_modes_match_stable_101": true
+}
