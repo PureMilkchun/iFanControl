@@ -24,9 +24,9 @@ import AppKit
 
     init(language: String) {
         self.language = language
-        modeControl = NSSegmentedControl(labels: language == "en" ? ["Auto", "Manual"] : ["自动", "手动"],
+        modeControl = MenuModeControl(labels: language == "en" ? ["Auto", "Manual"] : ["自动", "手动"],
                                          trackingMode: .selectOne, target: nil, action: nil)
-        adjustmentControl = NSButton(checkboxWithTitle: language == "en" ? "Use steps" : "按档位调节", target: nil, action: nil)
+        adjustmentControl = MenuStepButton(checkboxWithTitle: language == "en" ? "Use steps" : "按档位调节", target: nil, action: nil)
         super.init(frame: NSRect(x: 0, y: 0, width: 280, height: 142))
         autoresizingMask = [.width]
         identifier = NSUserInterfaceItemIdentifier("menu-speed-control")
@@ -230,6 +230,8 @@ import AppKit
 }
 
 @MainActor private final class MenuSpeedSlider: NSSlider {
+    override class var cellClass: AnyClass? { get { MenuSliderCell.self } set {} }
+
     var onTrackingEnded: (() -> Void)?
     private(set) var isTrackingMouse = false
 
@@ -239,5 +241,64 @@ import AppKit
         super.mouseDown(with: event)
         isTrackingMouse = false
         onTrackingEnded?()
+    }
+}
+
+// The menu's owner can remain inactive. Keep native tracking, focus rings and
+// accessibility, and supply the accent for enabled controls in that state.
+@MainActor private final class MenuModeControl: NSSegmentedControl {
+    override class var cellClass: AnyClass? { get { MenuModeCell.self } set {} }
+}
+
+@MainActor private final class MenuModeCell: NSSegmentedCell {
+    override func drawSegment(_ segment: Int, inFrame frame: NSRect, with controlView: NSView) {
+        guard !NSApp.isActive, isEnabled, isSelected(forSegment: segment),
+              let text = label(forSegment: segment), let font else {
+            super.drawSegment(segment, inFrame: frame, with: controlView)
+            return
+        }
+        NSColor.controlAccentColor.setFill()
+        let selection = frame.insetBy(dx: 0, dy: max(0, (frame.height - 20) / 2))
+        NSBezierPath(roundedRect: selection, xRadius: 5, yRadius: 5).fill()
+        let label = NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: NSColor.alternateSelectedControlTextColor])
+        let size = label.size()
+        label.draw(at: NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2))
+    }
+}
+
+@MainActor private final class MenuSliderCell: NSSliderCell {
+    override func drawBar(inside rect: NSRect, flipped: Bool) {
+        super.drawBar(inside: rect, flipped: flipped)
+        guard !NSApp.isActive, isEnabled else { return }
+        // Draw up to the edge of the translucent knob, not through its center.
+        let end = knobRect(flipped: flipped).minX + 2
+        guard end > rect.minX else { return }
+        let track = NSRect(x: rect.minX, y: rect.midY - 3, width: end - rect.minX, height: 6)
+        NSColor.controlAccentColor.setFill()
+        NSBezierPath(roundedRect: track, xRadius: 3, yRadius: 3).fill()
+    }
+}
+
+@MainActor private final class MenuStepButton: NSButton {
+    override class var cellClass: AnyClass? { get { MenuStepCell.self } set {} }
+}
+
+@MainActor private final class MenuStepCell: NSButtonCell {
+    override func drawImage(_ image: NSImage, withFrame frame: NSRect, in controlView: NSView) {
+        guard !NSApp.isActive, isEnabled, state == .on else {
+            super.drawImage(image, withFrame: frame, in: controlView)
+            return
+        }
+        NSColor.controlAccentColor.setFill()
+        NSBezierPath(roundedRect: frame, xRadius: 3, yRadius: 3).fill()
+        let check = NSBezierPath()
+        check.move(to: NSPoint(x: frame.minX + 3, y: frame.midY))
+        check.line(to: NSPoint(x: frame.midX - 1, y: frame.maxY - 4))
+        check.line(to: NSPoint(x: frame.maxX - 3, y: frame.minY + 3))
+        check.lineWidth = 1.8
+        check.lineCapStyle = .round
+        check.lineJoinStyle = .round
+        NSColor.alternateSelectedControlTextColor.setStroke()
+        check.stroke()
     }
 }

@@ -4,7 +4,7 @@ import QuartzCore
 @MainActor private func menuCheck(_ condition: @autoclosure () -> Bool, _ message: String = "Menu interaction assertion", line: Int = #line) {
     guard condition() else {
         // A failed drag assertion must never leave the system mouse held down.
-        if let point = CGEvent(source: nil)?.location {
+        if !CommandLine.arguments.contains("--status-click"), let point = CGEvent(source: nil)?.location {
             CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: point, mouseButton: .left)?.post(tap: .cghidEventTap)
         }
         print("FAIL line \(line): \(message)")
@@ -35,6 +35,9 @@ extension BackgroundHardwareReader {
 }
 
 @MainActor extension MenuBarManager {
+    fileprivate var testDisplayWindow: NSWindow? { displaySettingsWindowController?.window }
+    fileprivate var testStatusButton: NSStatusBarButton { statusItem!.button! }
+
     fileprivate func prepareMenuTest() -> (NSMenu, MenuSpeedControl) {
         setIsAutoMode(true)
         createStatusItem()
@@ -129,7 +132,9 @@ extension BackgroundHardwareReader {
         results["layout_\(scene)"] = layout
         results["active_\(scene)"] = NSApp.isActive
         results["accent_\(scene)"] = NSColor.controlAccentColor.usingColorSpace(.sRGB)!.description
-        menuCheck(NSApp.isActive, "Embedded controls need an active native drawing context")
+        if ProcessInfo.processInfo.environment["IFAN_MENU_TEST_INACTIVE"] == "1" {
+            menuCheck(!NSApp.isActive, "Opening a menu must not activate its owner")
+        }
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
         process.arguments = ["-x", "-o", "-l", String(window.windowNumber), output.appendingPathComponent("\(prefix)-\(scene).png").path]
@@ -270,6 +275,98 @@ extension BackgroundHardwareReader {
         phase += 1
     }
 
+    // Open through the production status button instead of calling NSMenu.popUp.
+    // Only enqueue events in this isolated process. Never move the user's pointer.
+    private func clickEvent(_ type: NSEvent.EventType) -> NSEvent {
+        let button = MenuBarManager.shared.testStatusButton
+        let point = button.convert(NSPoint(x: button.bounds.midX, y: button.bounds.midY), to: nil)
+        return NSEvent.mouseEvent(with: type, location: point, modifierFlags: [],
+            timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: button.window!.windowNumber,
+            context: nil, eventNumber: 1, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0)!
+    }
+
+    private var previousApp: NSRunningApplication?
+    private var heldOpen = false
+    private var receivedActivation = false
+
+    @objc func startClickTest() {
+        menuCheck(!NSApp.isActive)
+        previousApp = NSWorkspace.shared.frontmostApplication
+        menuCheck(previousApp != nil && previousApp != .current)
+        NotificationCenter.default.addObserver(self, selector: #selector(activated),
+            name: NSApplication.didBecomeActiveNotification, object: NSApp)
+        for (delay, selector) in [(0.085, #selector(releaseButton)), (0.18, #selector(reassertFocus)),
+                                  (0.42, #selector(checkAuto)), (0.81, #selector(checkManual)),
+                                  (1.22, #selector(checkEnd)), (1.85, #selector(finishClickTest))] {
+            let timer = Timer(timeInterval: delay, target: self, selector: selector, userInfo: nil, repeats: false)
+            RunLoop.main.add(timer, forMode: .common)
+            RunLoop.main.add(timer, forMode: .eventTracking)
+        }
+        NSApp.postEvent(clickEvent(.leftMouseDown), atStart: true)
+    }
+
+    @objc private func activated() { receivedActivation = true }
+    @objc private func releaseButton() {
+        NSApp.postEvent(clickEvent(.leftMouseUp), atStart: true)
+    }
+    @objc private func reassertFocus() {
+        // Reproduce the original frontmost app retaining focus without activating an unrelated app.
+        if NSApp.isActive || NSWorkspace.shared.frontmostApplication == previousApp {
+            previousApp?.activate(options: [])
+        }
+        BackgroundHardwareReader.shared.setMenuTestRPM(894)
+        MenuBarManager.shared.updateDynamicMenuItems()
+    }
+    @objc private func checkAuto() {
+        menuCheck(!closed && control.window != nil && !receivedActivation)
+        menuCheck(slider.intValue == 894 && !slider.isEnabled)
+        initialWindow = control.window!.windowNumber
+        capture("click-auto")
+        modes.selectedSegment = 1
+        menuCheck(modes.sendAction(modes.action, to: modes.target))
+        adjustment.performClick(nil)
+    }
+    @objc private func checkManual() {
+        menuCheck(!closed && control.window?.windowNumber == initialWindow)
+        menuCheck(slider.isEnabled && adjustment.state == .on && modes.selectedSegment == 1)
+        capture("click-manual")
+    }
+    @objc private func checkEnd() {
+        menuCheck(!closed && !receivedActivation && control.window?.windowNumber == initialWindow)
+        heldOpen = true
+        menu.cancelTracking()
+    }
+    @objc private func finishClickTest() {
+        menuCheck(heldOpen && closed && !receivedActivation && !NSApp.isActive)
+        NotificationCenter.default.removeObserver(self)
+        let log = (try? String(contentsOfFile: AppLog.shared.currentLogPath, encoding: .utf8)) ?? ""
+        menuCheck(log.contains("status-menu id=1 event=open") && log.contains("event=close elapsed_ms="))
+        menuCheck(log.contains("primary_down="))
+        menuCheck(!log.contains("event=active ") && !log.contains("event=rebuild "))
+        menuCheck(NSWorkspace.shared.frontmostApplication == previousApp)
+        // Dispatch the real Display action after tracking ends. Only explicit
+        // window actions may activate iFanControl.
+        let index = menu.items.firstIndex { $0.action == #selector(MenuBarManager.showDisplaySettings) }!
+        menu.performActionForItem(at: index)
+        perform(#selector(checkDisplayWindow), with: nil, afterDelay: 0.55)
+    }
+
+    @objc private func checkDisplayWindow() {
+        let display = MenuBarManager.shared.testDisplayWindow
+        menuCheck(display?.isVisible == true, "Display must be visible")
+        menuCheck(NSApp.isActive, "Explicit Display action must activate app")
+        menuCheck(display?.isKeyWindow == true, "Display must be key")
+        display?.close()
+        if NSApp.isActive, let previousApp { previousApp.activate(options: []) }
+        results["display_window_became_key"] = true
+        results["status_click_stayed_open_without_activation"] = true
+        let data = try! JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys])
+        try! data.write(to: output.appendingPathComponent("\(prefix)-results.json"))
+        UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+        print("PASS \(prefix): inactive status button, release, focus, refresh, mode, steps and local logs")
+        exit(0)
+    }
+
     @objc func run() {
         let returnToApplication = NSWorkspace.shared.frontmostApplication
         let startsInactive = ProcessInfo.processInfo.environment["IFAN_MENU_TEST_INACTIVE"] == "1"
@@ -319,5 +416,7 @@ if ProcessInfo.processInfo.environment["IFAN_MENU_TEST_INACTIVE"] == "1" {
 // AppKit opens status menus from event dispatch, not inside a main-queue block.
 // A nested menu inside DispatchQueue.main.async would itself block main-queue
 // polling and give a false result for the production presentation path.
-test.perform(#selector(MenuSpeedTest.run), with: nil, afterDelay: 0.1)
+let clickTest = CommandLine.arguments.contains("--status-click")
+test.perform(clickTest ? #selector(MenuSpeedTest.startClickTest) : #selector(MenuSpeedTest.run),
+             with: nil, afterDelay: clickTest ? 0.42 : 0.1)
 app.run()

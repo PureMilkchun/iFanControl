@@ -23,9 +23,12 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--case', choices=['zh-light', 'zh-dark', 'en-light', 'en-dark'])
 parser.add_argument('--built-app', type=Path, help='Require matching SDK and deployment target with the packaged App')
-parser.add_argument('--inactive', action='store_true', help='Open from a background app and verify focus restoration')
+parser.add_argument('--inactive', action='store_true', help='Verify that a background menu does not take focus')
+parser.add_argument('--status-click', action='store_true', help='Exercise the status button with process-local events and no global input')
 parser.add_argument('--accent', type=int, choices=[-1, 0, 4, 5], help='Isolated process accent override: graphite, red, blue or purple')
 args = parser.parse_args()
+if args.status_click:
+    args.inactive = True
 target = None
 compiler_flags = []
 artifact = None
@@ -74,6 +77,9 @@ with tempfile.TemporaryDirectory(prefix='ifan-menu-speed-') as temp:
     cases = [tuple(args.case.split('-'))] if args.case else [('zh', 'light'), ('zh', 'dark'), ('en', 'light'), ('en', 'dark')]
     for language, theme in cases:
         accent_flags = ['-AppleAccentColor', str(args.accent)] if args.accent is not None else []
+        if args.status_click:
+            accent_flags.extend(['-ifancontrol.ui.display_mode', 'dualArc', '--status-click'])
+            (out/'logs'/'ifancontrol.log').unlink(missing_ok=True)
         subprocess.run([str(app / 'Contents/MacOS/MenuSpeedTests'), '-ifancontrol.ui.language', language, *accent_flags], env={**os.environ, 'IFAN_MENU_TEST_OUTPUT': str(output), 'IFAN_MENU_TEST_THEME': theme, 'IFAN_MENU_TEST_INACTIVE': '1' if args.inactive else '0'}, check=True, timeout=20)
         result_path = output / f'{language}-{theme}-results.json'
         result = json.loads(result_path.read_text())
