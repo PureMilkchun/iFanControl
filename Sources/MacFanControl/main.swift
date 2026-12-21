@@ -2220,14 +2220,16 @@ class FanManager {
         // 动态滞后控制
         let minChange = getMinRPMChange(currentRPM: lastSetRPM)
         let absChange = abs(boundedTarget - lastSetRPM)
-        guard needsWakeWrite || absChange >= minChange else {
+        // Finish an explicit stop once the remaining change is inside the deadband.
+        let finishStopping = boundedTarget == 0 && lastSetRPM > 0 && absChange < minChange
+        guard needsWakeWrite || finishStopping || absChange >= minChange else {
             AppLog.shared.debug("setFanRPM skipped reason=below_threshold requested=\(rpm) bounded=\(boundedTarget) last=\(lastSetRPM) minChange=\(minChange)")
             return
         }
         
         // 平滑滤波
         let smoothingFactor: Double = 0.3
-        let smoothedRPM = Int(Double(lastSetRPM) * (1.0 - smoothingFactor) + Double(boundedTarget) * smoothingFactor)
+        let smoothedRPM = finishStopping ? 0 : Int(Double(lastSetRPM) * (1.0 - smoothingFactor) + Double(boundedTarget) * smoothingFactor)
         fanCommandInFlight = true
         AppLog.shared.info("setFanRPM dispatch requested=\(rpm) bounded=\(boundedTarget) smoothed=\(smoothedRPM) last=\(lastSetRPM)")
 
