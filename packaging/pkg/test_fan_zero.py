@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -55,6 +56,14 @@ def main():
                                   '        preconditionFailure("Fixture must never read real hardware")')
         source = replace_function(source, "    func refresh(sensors: [TemperatureSensorDefinition], fans: [FanInfo])",
                                   '        preconditionFailure("Fixture samples must remain fresh")')
+        baseline = subprocess.check_output(
+            ["git", "show", "v3.0.6-beta.103:Sources/MacFanControl/main.swift"], cwd=ROOT, text=True)
+        baseline_methods = re.findall(
+            r"(?ms)^    func calculateFanRPM\(.*?^    }$", baseline)
+        assert len(baseline_methods) == 1
+        baseline_method = baseline_methods[0].replace(
+            "func calculateFanRPM(", "func baselineCalculateFanRPM(", 1)
+        source += "\n@MainActor extension FanManager {\n" + baseline_method + "\n}\n"
         source += "\n" + (ROOT / "packaging/pkg/test_fan_zero.swift").read_text()
         (work / "main.swift").write_text(source)
         app = work / "ZeroLoopTests.app"

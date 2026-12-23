@@ -2323,32 +2323,30 @@ class FanManager {
             }
         }
         
-        // 温度超出曲线范围
+        // 保留端点与插值规则；所有有效曲线结果统一经过高温托底。
+        let curveRPM: Int
         if temperature < lowerPoint.temperature {
-            return lowerPoint.rpm
+            curveRPM = lowerPoint.rpm
+        } else if temperature > upperPoint.temperature {
+            curveRPM = upperPoint.rpm
+        } else if upperPoint.temperature == lowerPoint.temperature {
+            curveRPM = lowerPoint.rpm
+        } else {
+            // 线性插值
+            let ratio = (temperature - lowerPoint.temperature) / (upperPoint.temperature - lowerPoint.temperature)
+            let rpm = Int(Double(lowerPoint.rpm) + ratio * Double(upperPoint.rpm - lowerPoint.rpm))
+            curveRPM = max(0, min(currentMaxRPM, rpm))
         }
-        if temperature > upperPoint.temperature {
-            return upperPoint.rpm
-        }
-        
-        // 线性插值
-        if upperPoint.temperature == lowerPoint.temperature {
-            return lowerPoint.rpm
-        }
-        
-        let ratio = (temperature - lowerPoint.temperature) / (upperPoint.temperature - lowerPoint.temperature)
-        let rpm = Int(Double(lowerPoint.rpm) + ratio * Double(upperPoint.rpm - lowerPoint.rpm))
-        let clampedRPM = max(0, min(currentMaxRPM, rpm))
 
         // 危险温度保护只做托底，不压低用户曲线已经给出的更高转速。
         if temperature >= criticalTemp {
             print("WARNING: Critical temperature (\(temperature)°C)")
-            AppLog.shared.warning("critical temperature reached temp=\(String(format: "%.2f", temperature)) floor=\(safetyFloorRPM) clamped=\(clampedRPM)")
+            AppLog.shared.warning("critical temperature reached temp=\(String(format: "%.2f", temperature)) floor=\(safetyFloorRPM) clamped=\(curveRPM)")
             temperatureReadFailureCount = 0
-            return max(clampedRPM, safetyFloorRPM)
+            return max(curveRPM, safetyFloorRPM)
         }
 
-        return clampedRPM
+        return curveRPM
     }
 
     private func maybeLogTelemetrySnapshot() {
