@@ -1,0 +1,149 @@
+{
+  "version": "3.0.6",
+  "build": 104,
+  "release_channel": "beta",
+  "stable_build": 101,
+  "legacy_build": 52,
+  "package_sha256": "6d9d0732483b8b1aaf223478fd8a956dc3ec8ac2900c9fb2fe3a6e0aa42da382",
+  "deployment": "5041306e-3c41-433a-b4e1-c41655b8fd7f",
+  "deployed_at": "2026-12-23T13:08:58.833487Z",
+  "previous_site_deployment": "afc0b632-ff75-4577-bcdb-f3d9877380f9",
+  "beta_only": true,
+  "unchanged_assets": 124,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.5",
+    "latest_build": 101,
+    "release_channel": "stable",
+    "published_at": "2026-12-14T09:43:54.789151+00:00",
+    "stable_package_sha256": "ab51629ae1081eae9e15f8aac495924deff035836dc301638329efe1f402b08b",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.5-101-ab51629ae108.pkg",
+      "pkg_sha256": "d1e6dda01c82a8b6f046258094612d7fa56d4780dc7a7b6c0e266f7b3c07a444"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 101,
+      "beta_build": 104,
+      "sha256": "6d9d0732483b8b1aaf223478fd8a956dc3ec8ac2900c9fb2fe3a6e0aa42da382",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 101,
+      "beta_build": 104,
+      "sha256": "6d9d0732483b8b1aaf223478fd8a956dc3ec8ac2900c9fb2fe3a6e0aa42da382",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+  "source_branch": "codex/beta-104",
+  "source_tag": "v3.0.6-beta.104",
+  "beta_base_commit": "6b16c6c91962f0ec6886dce99dc1b4bcf2454dc6",
+  "previous_published_source_tag": "v3.0.6-beta.103",
+  "fix_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+  "changed_app_sources": [
+    "Sources/MacFanControl/main.swift",
+    "packaging/app/Info.plist"
+  ],
+  "changed_test_sources": [
+    "packaging/pkg/test_fan_zero.py",
+    "packaging/pkg/test_fan_zero.swift"
+  ],
+  "app_build": {
+    "source_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+    "source_dirty": false,
+    "version": "3.0.6",
+    "build": 104,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "669d69646a4760b08fb1bf374632f74096a0e4d452480a6a0931f0ac3aa60c3d",
+    "info_plist_sha256": "ce1a09b8979cd740badc4e4848866f86a55f2d62430b8166ce76c0446f653e3c",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "kentsmc_sha256": "56b9b4f7239b4b043b8b69c92ed23f184eaf55a6b7d67c419d899da3a7254605",
+  "final_payload": {
+    "package_sha256": "6d9d0732483b8b1aaf223478fd8a956dc3ec8ac2900c9fb2fe3a6e0aa42da382",
+    "build": 104,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "669d69646a4760b08fb1bf374632f74096a0e4d452480a6a0931f0ac3aa60c3d",
+    "payload_matches_built_app": true,
+    "icon_matches_source": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.6-104.pkg?build=104",
+  "fan_control_regression": {
+    "auto_zero_at_25": true,
+    "auto_zero_at_40": true,
+    "commands": [
+      0,
+      600,
+      1020,
+      1764
+    ],
+    "critical_auto_target": 3500,
+    "critical_smoothed_command": 1764,
+    "editor_endpoint_temperature": 100,
+    "hardware_simulated": true,
+    "manual_restart_from_zero": true,
+    "passed": true,
+    "production_control_timer": true,
+    "protected_critical_cases": 180,
+    "unchanged_noncritical_cases": 960,
+    "warm_auto_resume": true,
+    "zero_hold_seconds": 31.386554956436157,
+    "zero_writes_during_hold": 1,
+    "production_main_sha256": "c6031ebe8835df3b64ba0589f46943a14d3d95358873d43dd64c9c7bb5a7e240",
+    "host_configuration_unchanged": true,
+    "physical_fan_test": false
+  },
+  "independent_review": {
+    "reviewed_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+    "resolved_finding": "F1",
+    "result": "closed_in_reviewed_software_path",
+    "new_findings": [],
+    "tests_rerun_by_reviewer": false,
+    "hardware_exercised": false
+  },
+  "review_report_sha256": "fe3fe5edab193be46e5239562ad2bd63868c30bb0a36763b81c82229ffb0803d",
+  "regression_verification": [
+    "New safety regression reproduced the old floor bypass before the product fix.",
+    "960 noncritical endpoint/interpolation results match the verbatim published Beta 103 calculation.",
+    "180 critical-temperature cases at 110/111/120 C respect configured floors and retain higher curve targets.",
+    "Real isolated automatic control timer requests 3500 at 110 C with a 100 C/zero endpoint, and preserves the 1020 to 1764 smoothing step.",
+    "Low-temperature zero completion, 31-second zero dedup, manual restart and warm automatic resume still pass.",
+    "Updater, final payload, code signature, packaged brand resources and Installer preflight pass."
+  ],
+  "limitations": [
+    "High-temperature inputs and fan control in regression tests were simulated; no physical heating, installation or fan-control test was performed.",
+    "Astra's earlier Beta 103 physical tests do not constitute Beta 104 hardware acceptance.",
+    "Physical cold automatic stop and 30-second physical zero hold, plus Mac17,8 hardware coverage, remain unverified.",
+    "The App is ad-hoc signed. The PKG has no Developer ID signature or notarization."
+  ]
+}
