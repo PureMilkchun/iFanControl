@@ -1,0 +1,107 @@
+{
+  "version": "3.0.6",
+  "build": 103,
+  "release_channel": "beta",
+  "stable_build": 101,
+  "legacy_build": 52,
+  "package_sha256": "8be70aae3a22614e9f3c5d8607216c39975a2a7870e8bd53e2252039f94b0f6e",
+  "deployment": "afc0b632-ff75-4577-bcdb-f3d9877380f9",
+  "deployed_at": "2026-12-23T11:25:19.449325Z",
+  "previous_site_deployment": "ad53ae03-1ddb-4d23-81cb-d5d279819fb0",
+  "beta_only": true,
+  "unchanged_assets": 123,
+  "runtime_preserved": true,
+  "stable_restore": {
+    "latest_version": "3.0.5",
+    "latest_build": 101,
+    "release_channel": "stable",
+    "published_at": "2026-12-14T09:43:54.789151+00:00",
+    "stable_package_sha256": "ab51629ae1081eae9e15f8aac495924deff035836dc301638329efe1f402b08b",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.5-101-ab51629ae108.pkg",
+      "pkg_sha256": "d1e6dda01c82a8b6f046258094612d7fa56d4780dc7a7b6c0e266f7b3c07a444"
+    }
+  },
+  "installer_preflight_passed": true,
+  "stable_restore_assets_unchanged": true,
+  "agent_installed_app": false,
+  "actual_downgrade_tested": false,
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 101,
+      "beta_build": 103,
+      "sha256": "8be70aae3a22614e9f3c5d8607216c39975a2a7870e8bd53e2252039f94b0f6e",
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 101,
+      "beta_build": 103,
+      "sha256": "8be70aae3a22614e9f3c5d8607216c39975a2a7870e8bd53e2252039f94b0f6e",
+      "legacy_protection_verified": true
+    }
+  ],
+  "source_commit": "fbe656173067e2859c8fb6b41f41cab277912136",
+  "source_branch": "codex/beta-103",
+  "source_tag": "v3.0.6-beta.103",
+  "beta_base_commit": "4bed0ec88ac558842c66cafc6cc3be78caedd9ff",
+  "fix_commit": "fd9380a",
+  "changed_app_sources": [
+    "Sources/MacFanControl/main.swift",
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "fbe656173067e2859c8fb6b41f41cab277912136",
+    "source_dirty": false,
+    "version": "3.0.6",
+    "build": 103,
+    "channel": "beta",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/iFanControl.app",
+    "executable_sha256": "c6d87b44c9c5f2ccc45f5fe6420cd57e0c023319a3344e2116fc1994539220d5",
+    "info_plist_sha256": "890e28c47d75f60865f710783c0392707153f5cf3e68e15eb99fdd84b7792387",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    }
+  },
+  "kentsmc_sha256": "56b9b4f7239b4b043b8b69c92ed23f184eaf55a6b7d67c419d899da3a7254605",
+  "final_payload": {
+    "package_sha256": "8be70aae3a22614e9f3c5d8607216c39975a2a7870e8bd53e2252039f94b0f6e",
+    "build": 103,
+    "channel": "beta",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "c6d87b44c9c5f2ccc45f5fe6420cd57e0c023319a3344e2116fc1994539220d5",
+    "payload_matches_built_app": true,
+    "icon_matches_source": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "source_inputs_verified": true,
+  "downloaded_packages_match_verified_local_payload": true,
+  "installer_signed": false,
+  "installer_notarized": false,
+  "package_url": "https://ifan-59w.pages.dev/iFanControl-beta-3.0.6-103.pkg?build=103",
+  "regression_verification": [
+    "The same production FanManager methods in builds 101 and 102 reproduce the 38 RPM residual; the fixed version emits 0 at the next allowed command interval.",
+    "Isolated fan regression checks repeated zero targets, positive-target hysteresis, in-flight exclusion, command cooldown, gradual ramp-down, and wake generations.",
+    "Real updater channel, download, cancellation, retry, corruption, failure, receipt and stale-result regressions passed with external effects replaced.",
+    "Final package metadata, code signature, bundled brand resources, payload hashes and Installer preflight passed."
+  ],
+  "limitations": [
+    "No installation or real fan-control tests were performed.",
+    "Physical stop behavior still needs testing on affected hardware.",
+    "The App is ad-hoc signed. The PKG has no Developer ID signature or notarization."
+  ]
+}
