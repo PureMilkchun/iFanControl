@@ -1,0 +1,181 @@
+{
+  "staged_at": "2026-12-25T17:16:49.490Z",
+  "previous_deployment": "5041306e-3c41-433a-b4e1-c41655b8fd7f",
+  "stable_build": 105,
+  "beta_feed_build": 105,
+  "legacy_build": 52,
+  "changed_existing_assets": [
+    "/update-manifest-pkg.json",
+    "/iFanControl-macOS.pkg",
+    "/update-manifest-beta.json",
+    "/update-manifest-stable-restore.json",
+    "/timeline.json"
+  ],
+  "added_assets": [
+    "/iFanControl-3.0.6-105.pkg",
+    "/iFanControl-stable-restore-3.0.6-105-13757b472ab0.pkg"
+  ],
+  "preserved_existing_assets": 121,
+  "package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+  "restore_manifest": {
+    "latest_version": "3.0.6",
+    "latest_build": 105,
+    "release_channel": "stable",
+    "published_at": "2026-12-25T17:16:49.944722+00:00",
+    "stable_package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+    "assets": {
+      "macos_arm64_pkg_url": "https://ifan-59w.pages.dev/iFanControl-stable-restore-3.0.6-105-13757b472ab0.pkg",
+      "pkg_sha256": "43c0605b5e8f5d31d041809cfdadcebb1a7deb7567566632d2437b36497b8ece"
+    }
+  },
+  "refreshed_website_images": [],
+  "worker_change": "Only the /download redirect target changes from build 101 to build 105",
+  "homepage_source_unchanged": true,
+  "source_commit": "faefb0369acb2bacb3e59e9a39d305835479e99e",
+  "source_branch": "codex/stable-105",
+  "source_tag": "v3.0.6",
+  "beta_base_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+  "changed_app_sources": [
+    "packaging/app/Info.plist"
+  ],
+  "app_build": {
+    "source_commit": "faefb0369acb2bacb3e59e9a39d305835479e99e",
+    "source_dirty": false,
+    "version": "3.0.6",
+    "build": 105,
+    "channel": "stable",
+    "build_system": "native",
+    "sdk_version": "27.0",
+    "macho_build_version": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "app": "build/stable-105/iFanControl.app",
+    "executable_sha256": "df03bd18449b78126cac863f962173a67771cb25d3d0650e2a4e937e7b365c2f",
+    "info_plist_sha256": "3ae2cb9183a3aa823d8e07ae6cae6e3fd4af2d788a87230a5191d9ea4e07b135",
+    "icon_sha256": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "brand_assets_sha256": {
+      "WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+      "WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07"
+    },
+    "compiled_source_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+    "build_method": "Promote verified Beta104 App; update stable version/build/channel metadata and re-sign; no recompilation"
+  },
+  "baseline_build": 104,
+  "new_build": 105,
+  "recompiled": false,
+  "changed_bundle_files": [
+    "Contents/Info.plist",
+    "Contents/MacOS/iFanControl"
+  ],
+  "unsigned_executable_sha256": "8bd18fea5faf808dc76d3e1dfa24c382469e76fcbf703166147b1f056c647cd9",
+  "unsigned_executable_identical": true,
+  "resources_identical": true,
+  "metadata_diff_only_version_build_and_channel": true,
+  "version": "3.0.6",
+  "build": 105,
+  "channel": "stable",
+  "from_build": 104,
+  "from_tag": "v3.0.6-beta.104",
+  "application_recompiled": false,
+  "final_payload": {
+    "package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+    "build": 105,
+    "channel": "stable",
+    "bundle_minimum_os": "15.0",
+    "macho": {
+      "minimum_os": "13.0",
+      "sdk": "27.0"
+    },
+    "executable_sha256": "df03bd18449b78126cac863f962173a67771cb25d3d0650e2a4e937e7b365c2f",
+    "payload_matches_built_app": true,
+    "signature_valid": true,
+    "packaged_brand_without_development_fallback": true
+  },
+  "installer_signed": false,
+  "installer_notarized": false,
+  "pkg_helpers_and_install_scripts_identical": true,
+  "deployment": "251dc8d1-fbe0-4997-8145-9892a6e578b0",
+  "deployed_at": "2026-12-25T17:20:46.701969Z",
+  "github_release": "https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.6",
+  "github_published_at": "2026-12-25T17:20:36Z",
+  "origins": [
+    {
+      "origin": "https://ifan-59w.pages.dev",
+      "stable_build": 105,
+      "beta_feed_build": 105,
+      "beta_feed_channel": "stable",
+      "download_build": 105,
+      "package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+      "stable_restore_build": 105,
+      "legacy_protection_verified": true
+    },
+    {
+      "origin": "https://ifancontrol.puremilkchun.top",
+      "stable_build": 105,
+      "beta_feed_build": 105,
+      "beta_feed_channel": "stable",
+      "download_build": 105,
+      "package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+      "stable_restore_build": 105,
+      "legacy_protection_verified": true
+    }
+  ],
+  "legacy_zip_hashes_preserved": true,
+  "actual_installation_performed": false,
+  "github_attachments_match_package": true,
+  "runtime_bindings_preserved": true,
+  "custom_domain_edge_insertion": "Known Cloudflare verification snippets matched exact normalized template; all remaining homepage bytes identical to staged source",
+  "rollout_percent": 100,
+  "mandatory": false,
+  "live_download_redirect_verified": true,
+  "website_data_updated": [
+    "timeline.json",
+    "update-manifest-pkg.json"
+  ],
+  "website_checks": [
+    "Actual Chinese desktop/mobile and English desktop/mobile version, timeline, release link and horizontal-fit checks passed before and after deployment. Homepage source and images preserved."
+  ],
+  "verification": {
+    "version": "3.0.6",
+    "build": 105,
+    "package_sha256": "13757b472ab0a455ed929dcc2fac80e6269fdc85fc6b653521e3a6924884c894",
+    "executed_now": [
+      "Unsigned executable and bundle-resource comparison against the verified published Beta104 PKG",
+      "Full expanded package comparison including helper and installer scripts",
+      "Native updater suite",
+      "Native UI suite and actual Chinese/English light/dark brand captures",
+      "Final package SDK, metadata, code signature, packaged brand and Installer preflight",
+      "Legacy/native channel validation",
+      "Native stable/Beta manifest and stable-restore validation",
+      "Local website checks at 320/390/1280/1440 px",
+      "GitHub draft artifact download and exact-byte comparison"
+    ],
+    "reused_beta104_evidence": [
+      "960 noncritical comparisons and 180 critical-temperature cases with simulated hardware",
+      "Independent reviews, including GPT6.2 and requested DeepSeek through Qwen China",
+      "Partial Mac16,10 installed-Beta104 GUI and positive-speed control acceptance"
+    ],
+    "application_recompiled": false,
+    "local_installation_performed": false,
+    "physical_validation_performed_now": false
+  },
+  "fan_control_regression_reused_from_beta104": {
+    "unchanged_noncritical_cases": 960,
+    "protected_critical_cases": 180,
+    "hardware_simulated": true,
+    "executed_again_for_stable_promotion": false,
+    "production_main_sha256": "c6031ebe8835df3b64ba0589f46943a14d3d95358873d43dd64c9c7bb5a7e240"
+  },
+  "preserved_reviewed_items": [
+    "Existing empty-curve behavior",
+    "Existing clamped log label",
+    "Existing zero-hold counter wording"
+  ],
+  "limitations": [
+    "Application was promoted from the verified published Beta 104 payload without recompilation. No local installation or hardware test was performed during stable promotion.",
+    "Earlier partial Mac16,10 acceptance does not establish Mac17,8 coverage or the remaining physical stop/30-second hold/sleep-wake cases.",
+    "High-temperature regression inputs were simulated.",
+    "Ad hoc application signature. No Developer ID installer signature or notarization."
+  ]
+}
