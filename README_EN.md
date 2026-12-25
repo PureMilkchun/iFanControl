@@ -16,11 +16,11 @@
 <p align="center">
   <a href="https://github.com/PureMilkchun/iFanControl/releases/latest"><strong>Download&nbsp;PKG</strong></a> &nbsp; / &nbsp;
   <a href="https://ifancontrol.puremilkchun.top">Website</a> &nbsp; / &nbsp;
-  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.5">Release&nbsp;notes</a> &nbsp; / &nbsp;
+  <a href="https://github.com/PureMilkchun/iFanControl/releases/tag/v3.0.6">Release&nbsp;notes</a> &nbsp; / &nbsp;
   <a href="README.md">中文</a>
 </p>
 
-<p align="center"><sub>Stable <strong>3.0.5 · Build 101</strong>　｜　<a href="LICENSE">MIT code</a> · <a href="BRAND_ASSETS.md">Brand artwork and App icon: all rights reserved</a></sub></p>
+<p align="center"><sub>Stable <strong>3.0.6 · Build 105</strong>　｜　<a href="LICENSE">MIT code</a> · <a href="BRAND_ASSETS.md">Brand artwork and App icon: all rights reserved</a></sub></p>
 
 ---
 

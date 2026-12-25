@@ -1,0 +1,69 @@
+{
+  "version": "3.0.6",
+  "build": 105,
+  "release_channel": "stable",
+  "tag": "v3.0.6",
+  "beta_base_commit": "7418e0585d35c30a15a843c63a53dbbab43548cb",
+  "stable_base_commit": "f1d09917b31bb479cb6ebd0a2df0ebfc7699f3c0",
+  "source_hashes": {
+    "Package.swift": "67789c6f7a1f9928dedeeb190ae8adadb03f8f9034d59dd7fc16e6e4d37bac4a",
+    "Sources/FanCurveEditor/FanCurveView.swift": "152d2535b91301b994f900ad39f39395dba5f02ed82a7a478e5590432f4fc628",
+    "Sources/FanCurveEditor/FanCurveWindow.swift": "88531c31050719d848befd9afbfdc39bd0bd04f9e178af1204f458f19035003c",
+    "Sources/IOReportBridge/bridge.c": "8a06e4da0d02bccd33220b67fceb05bd3cb6c5606c224308a9a8e3beea30f98d",
+    "Sources/IOReportBridge/include/bridge.h": "d4ece3c32020bf3ee9bc966cd05555ddd0b3326b1ba98fb2a08e1dda5df3ff71",
+    "Sources/IOReportBridge/include/power_notifications.h": "823abee2994540f3a5879703684675b4df06dc87fc77b3a9928a85d84db17a42",
+    "Sources/MacFanControl/BrandIdentity.swift": "103f2bdf07b5ad1421f6c2e43af786f7df98852178f4f06d40fcbb6d6ba3a16a",
+    "Sources/MacFanControl/InteractionNotice.swift": "82865a5ab883fe68e02f28bcc3d896bccebb772321a9975ed2b1d9cff1e85c60",
+    "Sources/MacFanControl/MenuActivation.swift": "a2c63dd5315e37a8d841952f188471a97883a4a6724268e003a4e2741984da2a",
+    "Sources/MacFanControl/MenuSpeedControl.swift": "cb4197efc8db7ec5cf4342cc88d2bc724ae4da7b01cebd86f2520b5e19502e00",
+    "Sources/MacFanControl/MiniDisplayFormatter.swift": "5e63e8f67996a61c4bbfce06426ad9842939daf254bfa68f22522619770d22ef",
+    "Sources/MacFanControl/NativeInterface.swift": "03b80d0e66010ee11b942f0a15af4e8dfddc44647efd89359489b42af0b357b5",
+    "Sources/MacFanControl/Resources/Brand/WordmarkHorizontal.pdf": "1e358b9915b70279bdc851821632a36ac214a49963b8213514f4d584955ad197",
+    "Sources/MacFanControl/Resources/Brand/WordmarkStacked.pdf": "6e6b714ee66e0b2fc29e52716ed156cbd451c038d1622075edce8e45665c2d07",
+    "Sources/MacFanControl/SensorCatalog.swift": "cc56f4afb4c92d5dcb9b5b68fd59bee8641b5c1717a993028997ab3b919aeee8",
+    "Sources/MacFanControl/StartupProgressWindow.swift": "044e674fbc93ed5b337c2b8aa1c854d3bbc8108e18f5e17d089f47d07f86c781",
+    "Sources/MacFanControl/StatusRing.swift": "6ceb08aed058fb47fd2e100012de64663d3540539d072e8e74d26e4db7fedd3a",
+    "Sources/MacFanControl/SystemSleepMonitor.swift": "c29d46d9a7bcb73caa2e4e56c98f0f6dfcd97003c8ed322ca3cbd4b18b5cb525",
+    "Sources/MacFanControl/UpdateManifest.swift": "398dbc4c7c841c8ca3c8ccba58f9a761f21468ca37e0393597f0e87299ce38cd",
+    "Sources/MacFanControl/UpdatePackageDownloader.swift": "a17b6c5465311ad4a3a87490c57e1c5a67ce89e1e335b404e023258c93b0ee8f",
+    "Sources/MacFanControl/UpdatePreferences.swift": "dc2ca7248821b63b8062b2dbb3749b42f897f5c53e22ee1ed8c1defa3d6027f3",
+    "Sources/MacFanControl/UpdateProgressWindow.swift": "25bb00e169fb369524118ec5146ecd2ac21eb0cd4169237a531ea57b9e9af501",
+    "Sources/MacFanControl/main.swift": "c6031ebe8835df3b64ba0589f46943a14d3d95358873d43dd64c9c7bb5a7e240",
+    "icon.png": "b460e15c3834479a771bcc200a7a7622c53a5fd84dd62392bb179cc646b52324",
+    "kentsmc": "56b9b4f7239b4b043b8b69c92ed23f184eaf55a6b7d67c419d899da3a7254605",
+    "packaging/app/Info.plist": "3ae2cb9183a3aa823d8e07ae6cae6e3fd4af2d788a87230a5191d9ea4e07b135",
+    "packaging/pkg/build.py": "3b8de30bcb554d5ccd54352295991f57d96589dca42aa2da926ede4e7fc8555d",
+    "packaging/pkg/native_test_bridge.py": "47b09e2ad9504943f0a8bbe924e66866c57efe21faf460a4bb6940fd17158563",
+    "packaging/pkg/render_open_hint.swift": "77de307946bbbfb608d0d26fedcf94d074271599b8df47aac4419995c3d3d912",
+    "packaging/pkg/render_welcome.swift": "825fdbc16546363db5e0f912b59b35948ee1b3e26ee17e4ec42f930d20e39198",
+    "packaging/pkg/resources/Welcome.json": "ea4b524e0a57a62a28cb5ca374b5d847ba2ed49ac6af38a694fe5f4f3bd725bc",
+    "packaging/pkg/scripts/postinstall": "d254053b6341f7fce5b24816462ba92611cf7bd40ec18b4a019e64cb64934bfa",
+    "packaging/pkg/scripts/preinstall": "40b9a82c8f6d015a47d30616567f71ee920da5ff52ad92ffb2a8fb8d502b31aa",
+    "packaging/pkg/test_menu_speed.py": "81ff557ca7c685ffcaeccade05c6fe21d2a436f9ed083e209d13dac8b2eb0710",
+    "packaging/pkg/test_menu_speed.swift": "382b7e43ae1437abf0ffd92ac2a773be14d81aca8daa0f937d2486e6327b89d2",
+    "packaging/pkg/test_packaged_brand.py": "efdb2dcbad83c03d63c866fc6c13fe7b307749e51d4b3ab1f802c01ef0495d05",
+    "packaging/pkg/test_ui.py": "3f02c799eb0618c6ab7c0076969a3c7f0d9494219e3127dc71939aacec9c9457",
+    "packaging/pkg/test_ui.swift": "3720be02d95418ce2851200246b3107d643527f1d0be5f390e68b0c358fd2857",
+    "scripts/build_app.py": "236d228ecac55e2872ad6a9ddf9c79f80e5f065a8bfd6aa5c97eeaf31ad02f35"
+  },
+  "changes": [
+    "Complete the final zero-RPM write after smooth ramp-down.",
+    "Apply the existing 110 C safety floor to all valid automatic curve results."
+  ],
+  "boundaries": [
+    "Preserve smoothing, curve interpolation, hysteresis, command intervals, in-flight guards and wake generation.",
+    "Keep the three reviewed observations unchanged: empty-curve behavior, clamped log label and zero-hold wording.",
+    "Synchronize stable and Beta feeds to stable 105; keep legacy 52 assets and OS guards unchanged."
+  ],
+  "verification": [
+    "Compare unsigned executable bytes and all unchanged bundle resources with the published Beta 104 payload.",
+    "Verify package identity, updater, native UI, both public origins, default download, stable restore and GitHub assets."
+  ],
+  "promotion_only": [
+    "Promote the verified Beta 104 package payload without recompilation; update build/channel metadata and renew the ad hoc signature."
+  ],
+  "limitations": [
+    "Reporter Mac17,8 and physical cold stop/30-second physical hold/real sleep-wake remain unverified.",
+    "High-temperature control inputs were simulated; promotion performs no installation or hardware test."
+  ]
+}
